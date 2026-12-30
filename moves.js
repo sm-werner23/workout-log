@@ -136,7 +136,29 @@ sideplank:['-8 130 420 280',(h,F)=>onSide(F,h,337,88,60,[189,114],[218,64]),(h,F
 deadhang:[TALL,h=>side({...hang,K:[126,246],A:[120,343],f:0},h,{back:pull+`<path d="M84 372V360H186V372Z" fill="${C.steel}"/>`,top:barHandle(hang.W)}),h=>side({...hang,S:[122,30],K:add(hang.H,[16,98]),A:add(hang.H,[-64,160]),f:58},h,{back:pull,top:barHandle(hang.W)})],
 wallsit:[V0,h=>side({S:[72,56],H:[72,174],A:[128,355],W:[82,178]},h,{back:wall,top:arrow([222,130],[222,208])}),h=>side({S:[72,146],H:[72,264],K:[171,260],A:[172,355],W:[104,250],E:[72,206]},h,{back:wall})],
 carry:[V0,h=>side({...stand,W:[146,164]},h,{top:db([146,164])+arrow([190,250],[262,250])}),h=>side({H:[136,164],S:[146,46],A:[190,351],f:-12,A2:[74,340],f2:36,W:[150,170]},h,{top:db([150,170])})],
-chestpress:['0 0 300 400',...[[[104,206],[166,194],0],[[188,170],[250,174],46]].map(([E,W,l],n)=>h=>press({A:[212,355],K:[218,262],H:[126,274],S:[126,160],N:[134,130],tilt:0,G:[121,276,-60],E,W},l,h)+(n?'':arrow([196,214],[245,214])))]
+chestpress:['0 0 300 400',...[[[104,206],[166,194],0],[[188,170],[250,174],46]].map(([E,W,l],n)=>h=>press({A:[212,355],K:[218,262],H:[126,274],S:[126,160],N:[134,130],tilt:0,G:[121,276,-60],E,W},l,h)+(n?'':arrow([196,214],[245,214])))],
+/* not in the library: shown for people's own or imported exercises, by name (HOW in index.html) */
+floorcrunch:[WIDE,...[[[52,346],-70],[[62,300],-46]].map(([S,tilt],n)=>h=>{const H=[170,346],F=fr(S,H);return side({S,H,A:[262,355],E:F(.46,34),W:F(.1,32),tilt},h,{top:n?'':arrow([66,276],[92,232])})})],
+barlunge:[V0,h=>{const B=[121,38];return side({...stand,E:[118,96],W:[122,40]},h,{back:plate(B),top:barEnd(B)+arrow([232,250],[292,250])})},h=>{const B=[116,134];return side({H:[132,254],S:[136,136],A:[208,355],A2:[44,331],f2:40,W:[117,136],E:[113,192]},h,{back:plate(B),top:barEnd(B)})}],
+burpee:['-35 0 410 410',h=>side({A:[6,328],f:88,S:[306,240],H:[196,274],K:[101,300],W:[310,360],tilt:62},h),h=>side({A:[122,306],f:32,K:[134,210],H:[128,112],S:[136,-6],W:[156,-126],tilt:-6},h,{top:arrow([222,150],[222,70])}),'-90 -165 560 560'],
+lowfly:['-90 -25 380 440',...[{E:[170,136],W:[200,186]},{E:[158,126],W:[112,92]}].map((a,n)=>(h,F)=>floorF+front(F,h,{...a,back:ln('M-66 384V0M266 384V0',10)+ln('M-80 386H-50M250 386H280',8)+pulley([-60,366])+pulley([260,366]),top:cable([260,366],a.W)+cable([-60,366],[200-a.W[0],a.W[1]])+barHandle(a.W)+barHandle([200-a.W[0],a.W[1]])+(n?'':arrow([222,160],[196,104]))}))],
+cablecurl:[V0,...[[162,160],[182,64]].map((W,n)=>h=>side({...stand,W,E:[136,103]},h,{back:ln('M290 366V-20',11)+ln('M240 367H312',9)+cable([284,342],W)+pulley([284,342]),top:barHandle(W)+(n?'':arrow([222,150],[222,80]))}))],
+cableoverhead:[TALL,...[[[108,-22],[163,-24]],[[204,-68],[166,-22]]].map(([W,E],n)=>h=>side({...stand,W,E,tilt:6},h,{back:ln('M-20 366V-120',11)+ln('M-44 367H30',9)+cable([-14,40],W)+pulley([-14,40]),top:barHandle(W)+(n?'':arrow([196,20],[240,-24]))}))],
+straightarm:['0 -45 336 448',...[[268,4],[182,164]].map((W,n)=>h=>side({A:A0,H:[126,160],S:[157,46],W},h,{back:ln('M322 366V-32H296',10)+ln('M270 367H334',9)+cable([296,-22],W)+pulley([296,-22]),top:barHandle(W)+(n?'':arrow([262,60],[232,130]))}))],
+cablerevfly:['-90 -25 380 440',(h,F)=>floorF+front(F,h,{E:[150,122],W:[88,100],L:[[150,112],[88,86]],back:ln('M-66 384V0M266 384V0',10)+ln('M-80 386H-50M250 386H280',8)+pulley([-60,60])+pulley([260,60]),top:cable([-60,60],[88,100])+cable([260,60],[112,86])+barHandle([88,100])+barHandle([112,86])}),
+ (h,F)=>floorF+front(F,h,{view:'back',E:[194,92],W:[246,88],back:ln('M-66 384V0M266 384V0',10)+ln('M-80 386H-50M250 386H280',8)+pulley([-60,60])+pulley([260,60])+cable([-60,60],[246,88])+cable([260,60],[-46,88]),top:barHandle([246,88])+barHandle([-46,88])})],
+chinup:[TALL,...[{S:[120,28],H:[116,146],W:[134,-96]},{S:[110,-46],H:[104,72],W:[150,-94]}].map((p,n)=>h=>side({...p,K:add(p.H,[22,97]),A:add(p.H,[-52,154]),f:58},h,{back:pull,top:barHandle(p.W)+(n?'':arrow([230,60],[230,-10]))}))],
+closepull:[V0,...[[[118,154],[146,34]],[[100,154],[148,150]]].map(([S,W],n)=>h=>side({...sit,S,W,tilt:n?-10:-4},h,{back:ln('M20 366V-28H146',10)+ln('M4 367H190',9)+pulley([146,-26])+cable([146,-26],W)+seat,mid:pad(172,238,46,15),top:barHandle(W)+(n?'':arrow([240,60],[240,130]))}))],
+...Object.fromEntries([['decline',1],['dbdecline',0]].map(([i,b])=>[i,['-10 30 380 380',...[[[104,140]],[[134,226],[114,290]]].map(([W,E],n)=>h=>side({S:[92,264],H:[206,232],K:[298,200],A:[312,296],f:20,W,...(E?{E}:{})},h,{back:pad(42,298,196,16,-14.5)+ln('M74 306V366M214 268V366',9)+ln('M54 368H300',8)+ln('M290 366V262',9)+(b?plate(W):''),mid:pad(288,254,24,24),top:(b?barEnd(W):dbEnd(W))+(n?'':arrow([192,130],[192,190]))}))]])),
+dbfly:[FR,...[{E:[160,112],W:[118,104]},{E:[194,102],W:[244,94]}].map((a,n)=>(h,F)=>front(F,h,{...a,back:pad(62,-6,76,250),top:db(a.W,90)+db([200-a.W[0],a.W[1]],90)+(n?'':arrow([176,160],[232,146])+arrow([24,160],[-32,146]))}))],
+lyingcurl:[WIDE,...[[[202,306]],[[122,262]]].map(([W],n)=>h=>side({S:[86,346],H:[204,346],A:[292,355],E:[146,318],W},h,{back:ln('M364 366V270',11)+cable([356,322],W)+pulley([356,322]),top:barHandle(W)+(n?'':arrow([190,250],[150,226]))}))],
+hacksquat:['-10 -14 404 404',...[[150,182],[180,266]].map((H,n)=>h=>{const S=add(H,[-40,-111]);return side({H,S,A:[252,330],f:-18,W:add(S,[36,0]),E:add(S,[26,52]),tilt:-8},h,{back:ln('M70 -10L206 366',10)+ln('M190 367H320',9)+`<path d="M222 340L310 311V372H222Z" fill="${C.steel2}"/>`+pad(S[0]-28,S[1]-10,17,140,-20),top:pad(S[0]-6,S[1]-13,30,12,-20)+(n?'':arrow([270,120],[296,192]))})})],
+preacher:[SQ0,...[[222,232],[196,134]].map((W,n)=>h=>side({...sit,S:[134,151],E:[180,192],W},h,{back:seat+ln('M196 366V226',11)+ln('M150 367H232',9)+plate(W,28),mid:pad(150,176,72,15,43),top:barEnd(W)+(n?'':arrow([262,220],[262,150]))}))],
+...Object.fromEntries([['seatcurl',0],['seathammer',1]].map(([i,b])=>[i,[SQ0,...[[122,272],[162,170]].map((W,n)=>h=>side({...sit,W,E:[118,212]},h,{back:seat+backrest+ln('M84 290V366',9),top:(b?db(W,n?48:4):dbEnd(W))+(n?'':arrow([240,230],[240,160]))}))]])),
+hammerpress:[SQ0,h=>{const W=[96,138];return side({...lie,W},h,{back:bench,top:db(W)+arrow([190,130],[190,196])})},h=>{const W=[122,226];return side({...lie,W,E:[122,286]},h,{back:bench,top:db(W)})}],
+singlepush:[V0,...[[184,70],[162,160]].map((W,n)=>h=>side({...stand,W,E:[133,102],W2:[156,166]},h,{back:ln('M270 366V-30H196',10)+ln('M220 367H290',9)+cable([196,-22],W)+pulley([196,-22]),top:barHandle(W)+(n?'':arrow([228,80],[228,146]))}))],
+machshoulder:[V0,...[[[152,134],[134,196]],[[134,28]]].map(([W,E],n)=>h=>side({...sit,W,...(E?{E}:{})},h,{back:ln('M36 366V20',12)+ln('M20 367H190',9)+seat+backrest+ln('M84 290V366',9)+ln(`M36 90L${W[0]} ${W[1]}`,8,C.steel)+pulley([36,90]),top:barHandle(W)+(n?'':arrow([230,130],[230,60]))}))],
+inclinepress:[SQ0,...[[[134,196],[116,252]],[[150,112]]].map(([W,E],n)=>h=>side({...inc,W,...(E?{E}:{})},h,{back:ln('M40 366V110',12)+incB+ln(`M40 130L${W[0]} ${W[1]}`,8,C.steel)+pulley([40,130]),top:barHandle(W)+(n?'':arrow([222,190],[236,130]))}))]
 };
 const wall=`<path d="M-60 -200H44V372H-60Z" fill="${C.steel2}" opacity=".55"/>`,floorF='<path d="M-200 402H500V600H-200Z" fill="#1f2b25"/>';
 /* cues: picture 1 | picture 2. A name before a colon replaces Start or Finish */
@@ -184,7 +206,29 @@ sideplank=Get ready: On your side, elbow under your shoulder, hips down.|Hold: L
 deadhang=Get ready: Stand on a box and grip the bar, hands about shoulder width.|Hold: Take your feet off and hang with straight arms.
 wallsit=Get ready: Back against the wall, feet a step forward.|Hold: Slide down until your thighs are level with the floor.
 carry=Stand tall, a heavy dumbbell in each hand.|Walk: Take short, steady steps, shoulders back.
-chestpress=Handles level with mid-chest, back flat on the pad, feet on the floor.|Finish: Push until your arms are almost straight, then come back slowly.`.split('\n').forEach(l=>{const i=l.indexOf('=');T[l.slice(0,i)]=l.slice(i+1).split('|').map((t,n)=>{const m=/^([A-Z][a-z ]+): (.*)$/.exec(t);return m?[m[1],m[2]]:[n?'Finish':'Start',t]})});
+chestpress=Handles level with mid-chest, back flat on the pad, feet on the floor.|Finish: Push until your arms are almost straight, then come back slowly.
+floorcrunch=On your back, knees bent, arms across your chest.|Finish: Lift your shoulder blades off the floor, lower back down. Lower slowly.
+barlunge=Stand tall, bar on your upper back.|Step: Take a long step and lower the back knee close to the floor. Then push back up.
+burpee=Down: Hands on the floor, then jump your feet back into a plank.|Up: Jump your feet back in, then jump up with your arms overhead.
+lowfly=Cables set low, arms down and wide, elbows slightly bent.|Finish: Bring your hands up and together in front of your upper chest. Lower slowly.
+cablecurl=Cable set low, arms long, elbows by your sides.|Finish: Curl up without moving your elbows, then lower slowly.
+cableoverhead=Face away from the cable, elbows up, hands behind your head.|Finish: Straighten your arms up and forward, elbows still. Return slowly.
+straightarm=Cable set high, lean forward a little, arms long.|Finish: Pull down to your thighs with your arms almost straight. Return slowly.
+cablerevfly=Hold the opposite cable in each hand, arms crossed in front.|Seen from behind: Open your arms out to the sides, then return slowly.
+chinup=Hang with straight arms, palms facing you.|Finish: Pull until your chin is over the bar, then lower slowly.
+closepull=Thighs under the pad, arms long, hands close together.|Finish: Pull to your upper chest, elbows close to your sides. Let it up slowly.
+decline=Bench sloping down to your head, legs hooked, arms straight.|Bottom: Lower the bar to your lower chest. Then push up.
+dbdecline=Bench sloping down to your head, legs hooked, arms straight.|Bottom: Lower the dumbbells beside your lower chest. Then push up.
+dbfly=Seen from above: On a bench, dumbbells together over your chest, elbows slightly bent.|Bottom: Open your arms wide until level with your chest. Then bring them back.
+lyingcurl=On your back facing the low cable, arms long, elbows by your sides.|Finish: Curl the handle toward your shoulders, elbows down. Lower slowly.
+hacksquat=Back flat on the pad, shoulders under the pads, feet forward.|Bottom: Lower until your knees are well bent, heels flat. Then push up.
+preacher=Upper arms flat on the pad, arms almost straight.|Finish: Curl up with your arms still on the pad, then lower slowly.
+seatcurl=Sit tall, arms long, palms forward.|Finish: Curl up without moving your elbows, then lower slowly.
+seathammer=Sit tall, arms long, palms facing each other.|Finish: Curl up with your thumbs on top, then lower slowly.
+hammerpress=On a bench, dumbbells over your chest, palms facing each other.|Bottom: Lower them beside your chest, elbows close to your body. Then push up.
+singlepush=One hand on the cable, elbow by your side, forearm up.|Finish: Push down until your arm is straight, elbow still. Return slowly.
+machshoulder=Handles at shoulder height, back flat on the pad.|Finish: Press up until your arms are almost straight, then lower slowly.
+inclinepress=Handles beside your upper chest, back flat on the pad.|Finish: Push up until your arms are almost straight, then come back slowly.`.split('\n').forEach(l=>{const i=l.indexOf('=');T[l.slice(0,i)]=l.slice(i+1).split('|').map((t,n)=>{const m=/^([A-Z][a-z ]+): (.*)$/.exec(t);return m?[m[1],m[2]]:[n?'Finish':'Start',t]})});
 const list=(ms,MU)=>{const s=ms.map(m=>MU[m]).join(', ');return s[0]+s.slice(1).toLowerCase()};
 return{has:id=>!!M[id]&&!!T[id],ids:Object.keys(M),C,cues:id=>T[id],
  /* pics(id, [main, helping], front and back figures) gives the two drawings */
