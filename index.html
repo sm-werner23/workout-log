@@ -440,11 +440,14 @@ const rivets=c=>Array.from({length:12},(_,i)=>{const[x,y]=at(89.5,i*T/12);return
 const ART={
  sp:([c,d])=>{const A='M89 18H111L176 172H153L100 47L47 172H24Z',z=Array.from({length:72},(_,i)=>(i?'L':'M')+pt(i%2?70:78,i*T/72)).join('')+'Z';return cast(q=>L(z,2.6,q),d,.6)+cast(q=>F(A,q),c,1.2)},
  gk:([c,d])=>cast(q=>[-1,1].map(s=>{let o='';for(let i=0;i<9;i++){const a=s*(2.86-i*.31);for(const k of[-1,1]){const[x,y]=at(67+k*6.6,a);o+=`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a*360/T-s*(90-k*30))})">${F('M0-9.500C5-4 5 4 0 9.500C-5 4-5-4 0-9.500Z',q)}</g>`}}const[x,y]=at(67,s*.16);return o+`<g transform="translate(${f(x)} ${f(y)}) rotate(${s*-82})">${F('M0-9.500C5-4 5 4 0 9.500C-5 4-5-4 0-9.500Z',q)}</g>`+L(`M${pt(67,s*3.02)}A67 67 0 0 ${s>0?0:1} ${pt(67,s*.3)}`,2.3,q)}).join(''),c,.8),
- in:([c,d,e])=>{/* a peak at sunrise behind the hub, farm terraces under it, a llama on the left */
-  const P='M12 132L30 118L40 104L48 101L58 86L70 62L80 44L90 31L99 23L104 21L110 25L118 36L127 54L138 78L150 96L164 112L190 132Z';let s='';for(const[x,y,a,b]of[[106,27,116,58],[113,34,130,80],[121,46,142,96],[131,66,154,112],[143,88,168,124],[98,30,92,48],[88,40,78,64],[76,58,64,88]])s+=L(`M${x} ${y}L${a} ${b}`,2.6,e);
-  let t='';for(let i=0;i<5;i++){const y=130+i*11;t+=F(`M10 ${y}Q100 ${y+5} 190 ${y}V${y+12}H10Z`,i%2?c:e)+L(`M10 ${y}Q100 ${y+5} 190 ${y}`,1.6,i%2?e:c)+(i%2?'':Array.from({length:12},(_,k)=>L(`M${14+k*16+i*3} ${y+6.5}h7`,1.6,c)).join(''))}
-  const ll='M-13 0L-12.500-9C-15-12-15-17-12-19C-6-21 1-20 5-20C7-24 7.500-30 7.500-34L6-39L8.300-36.800L9.500-39.500L10.300-36.500C13-36.500 16-35.500 17-33.500C17-31.800 14.500-31.300 12.500-31.300C12.500-25 13-18 10-13L10 0H7.500L7-9.500C2-8.500-4-8.500-8-9.500L-10-6L-10.500 0Z';
-  return cast(q=>C(49,62,16,q),d)+cast(q=>F(P,q),c)+s+t+`<g transform="translate(37 133) scale(.78)">${L(ll,3,c)+F(ll,e)}</g>`},
+ in:()=>{const K='#1b1310',R='#c9372c',G='#f2b93b',W='#f5ecd4',N='#2c7d4f',o=(d,c,w=1.8)=>F(d,c)+L(d,w,K);let b='';
+ /* you wear it: feathers and helmet band over the hub, gold ear discs beside it, checked tunic below */
+ let k='';const n=26;for(let r=-1;r<3;r++)for(let i=0;i<n;i++){const a0=(112+i*136/n)*T/360,a1=(112+(i+1)*136/n)*T/360,r0=52+r*10,r1=r0+10;k+=F('M'+pt(r0,a0)+'L'+pt(r1,a0)+'L'+pt(r1,a1)+'L'+pt(r0,a1)+'Z',(r+i)%2?K:W)}
+ b+=k+o('M'+pt(46,2.5)+'L'+pt(80,Math.PI)+'L'+pt(46,3.783)+'Z',R)+F('M'+pt(46,2.76)+'L'+pt(68,Math.PI)+'L'+pt(46,3.523)+'Z',G);
+ for(let i=0;i<17;i++){const a=(i-8)*11.300;b+=put(a,40,o('M-5 6C-8.500-4-7.500-14 0-20.500C7.500-14 8.500-4 5 6Z',[R,W,N,G][Math.abs(i-8)%4],1.600)+L('M0 4V-15',1.200,K))}
+ const arc=(r0,r1,a)=>'M'+pt(r0,-a)+'A'+r0+' '+r0+' 0 0 1 '+pt(r0,a)+'L'+pt(r1,a)+'A'+r1+' '+r1+' 0 0 0 '+pt(r1,-a)+'Z';b+=o(arc(64,40,1.72),G)+Array.from({length:19},(_,i)=>{const a=(i-9)*.176;return F('M'+pt(55,a-.062)+'L'+pt(62,a)+'L'+pt(55,a+.062)+'Z',R)}).join('');
+ b+=o('M'+pt(54,-.2)+'L'+pt(80,0)+'L'+pt(54,.2)+'Z',G)+C(100,37,4,R,K,1.500);
+ b+=[-1,1].map(s=>{const x=100+s*66,y=112;return C(x,y,13,G,K,2)+C(x,y,8,G,K,1.500)+C(x,y,3.200,R,K,1.200)}).join('');return b},
  jp:(p,l)=>{const M='M84 21L92 24L100 20L108 24L116 21C126 52 150 92 190 124V190H10V124C50 92 74 52 84 21Z',S='M84 21L92 24L100 20L108 24L116 21C120 34 126 47 133 58L122 52L114 64L106 53L98 65L90 53L81 63L67 58C74 47 80 34 84 21Z';let w='';for(const[r,y]of[[0,146],[1,157],[0,168],[1,179],[0,190]])for(let x=r?-15:0;x<220;x+=30)w+=[15,10,5].map((z,j)=>C(x+10,y,z,j?'none':p[2],'#f3ddb0',2)).join('');return C(153,57,12,'#f8ecd2','#1a1410',1.5)+cast(q=>F(M,q),p[1])+F(S,'#f8f2e2')+w},
  az:([c,d,e])=>Array.from({length:6},(_,i)=>{const[x,y]=at(68,(i+.5)*T/6);return C(x,y,6.5,d,e,2)+C(x,y,2.2,e)}).join('')+cast(q=>Array.from({length:6},(_,i)=>put(i*60,34,F(FR(2.75),q))).join(''),c,.8),
  /* the longship carries the hub, on a sea, with the northern lights over it */
