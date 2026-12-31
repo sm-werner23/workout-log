@@ -61,10 +61,11 @@ const side=(p,hi,{back='',mid='',top='',behind=0}={})=>{p=P(p);const b=body(p,hi
 /* the front (or back) figure. Arms are joints for the right of the picture; the left mirrors them unless L is given */
 const TOR='M100 46H109C109 58 112 62 124 66C136 68 145 74 147 86C146 98 141 106 137 114C135 128 131 142 128 158C127 170 131 182 134 196C138 222 136 250 131 276C129 288 130 296 131 306C134 326 131 346 125 372L124 386C127 394 131 400 129 404H110C108 396 110 388 110 380C108 356 105 336 107 312C106 300 106 290 105 280C103 256 102 232 100 212Z';
 const TOP='M100 46H109C109 58 112 62 124 66C136 68 145 74 147 86C146 98 141 106 137 114C135 128 131 142 128 158C127 170 131 182 134 192C137 208 136 220 131 226C122 233 108 232 100 224Z';
-const front=(F,hi,{E,W,L,view='front',cut=0,back='',top=''})=>{
+const front=(F,hi,{E,W,L,view='front',cut=0,up=0,back='',top=''})=>{
+ const lift=d=>up?d.replace(/([MLCQHV])([^MLCQHVZ]*)/g,(m,c,a)=>{const v=a.trim().split(/[ ,]+/).map(Number);if(c==='H')return m;const y=(x,y)=>f1(y-up*Math.max(0,Math.min(1,(x-104)/16))*Math.max(0,Math.min(1,(170-y)/60)));return c==='V'?m:c+v.map((n,i)=>i%2?y(v[i-1],n):n).join(' ')}):d;
  const c=m=>hi.main.includes(m)?C.main:hi.help.includes(m)?C.help:C.mus,mir='matrix(-1 0 0 1 200 0)';
- const parts=()=>{const h=`<path d="${cut?TOP:TOR}" fill="${C.sil}"/>`+F[view].filter(([m,d])=>!(m==='sh'||m==='bi'||m==='fo'||m==='tr'||m==='re'||(cut&&/^(qu|ha|ca)$/.test(m)))).map(([m,d])=>`<path d="${d}" fill="${c(m)}"/>`).join('');return h+`<g transform="${mir}">${h}</g>`};
- const arm=(E,W)=>{const S=[137,84],u=fr(S,E),f=fr(E,W),k=view==='front'?1:-1;return sh(u,[[-.18,0],[-.1,10],[.12,12],[.5,10],[.95,8],[1.08,0],[.95,-8],[.5,-10],[.12,-12],[-.1,-10]],C.sil)+sh(f,[[-.08,0],[.05,8],[.25,10],[.6,8],[1,5],[1,-5],[.6,-8],[.25,-10],[.05,-8]],C.sil)
+ const parts=()=>{const h=`<path d="${lift(cut?TOP:TOR)}" fill="${C.sil}"/>`+F[view].filter(([m,d])=>!(m==='sh'||m==='bi'||m==='fo'||m==='tr'||m==='re'||(cut&&/^(qu|ha|ca)$/.test(m)))).map(([m,d])=>`<path d="${lift(d)}" fill="${c(m)}"/>`).join('');return h+`<g transform="${mir}">${h}</g>`};
+ const arm=(E,W)=>{const S=[137,84-up],u=fr(S,E),f=fr(E,W),k=view==='front'?1:-1;return sh(u,[[-.18,0],[-.1,10],[.12,12],[.5,10],[.95,8],[1.08,0],[.95,-8],[.5,-10],[.12,-12],[-.1,-10]],C.sil)+sh(f,[[-.08,0],[.05,8],[.25,10],[.6,8],[1,5],[1,-5],[.6,-8],[.25,-10],[.05,-8]],C.sil)
   +sh(u,[[.48,0],[.52,6.5],[.75,6.5],[.95,3],[.95,-3],[.75,-6.5],[.52,-6.5]],c(k>0?'bi':'tr'))+sh(f,[[.06,0],[.14,6],[.3,7],[.6,5],[.9,3],[.9,-3],[.6,-5],[.3,-7],[.14,-6]],c('fo'))+sh(u,[[-.14,0],[-.07,7.5],[.12,9.5],[.32,8],[.5,0],[.32,-8],[.12,-9.5],[-.07,-7.5]],c(k>0?'sh':'re'))+`<circle cx="${W[0]}" cy="${W[1]}" r="8" fill="${C.mus}"/>`};
  const R=L||[E,W];
  return back+`<ellipse cx="100" cy="28" rx="16" ry="21" fill="${C.mus}"/>`+(view==='front'?'':`<path d="M85 24a15 19 0 0 1 30 0z" fill="${C.sil}"/>`)+parts()+arm(E,W)+`<g transform="${mir}">${arm(...R)}</g>`+top};
@@ -91,6 +92,23 @@ const V0='-15 -45 336 448',SQ0='-10 60 350 350',TALL='-70 -145 411 548',WIDE='-3
 const LEG='M100 204L133 196C138 222 136 250 131 276C129 288 130 296 131 306C134 326 131 346 125 372L124 386C127 394 131 400 129 404H110C108 396 110 388 110 380C108 356 105 336 107 312C106 300 106 290 105 280C103 256 102 232 100 212Z';
 const onSide=(F,hi,y,leg,up,E,W)=>{const g=`<path d="${LEG}" fill="${C.sil}"/>`+F.front.filter(([m])=>/qu|ca/.test(m)).map(([,d])=>`<path d="${d}" fill="${C.mus}"/>`).join(''),at=a=>`<g transform="translate(190 ${y}) rotate(${a}) translate(-100 -210)">`;
  return floor+at(leg)+g+`<g transform="matrix(-1 0 0 1 200 0)">${g}</g></g>`+at(up)+front(F,hi,{cut:1,E,W,L:[[150,143],[146,200]]})+'</g>'};
+const OLY='-4 -145 304 548',box=`<rect x="206" y="252" width="130" height="120" rx="6" fill="${C.steel2}"/><path d="M206 262H336" stroke="${C.steel}" stroke-width="6"/>`,step=`<rect x="166" y="286" width="130" height="86" rx="6" fill="${C.steel2}"/><path d="M166 294H296" stroke="${C.steel}" stroke-width="6"/>`;
+const kb=([x,y],r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-13 26C-20 -8 20 -8 13 26" fill="none" stroke="#a3b2a9" stroke-width="7"/><circle cx="0" cy="42" r="23" fill="#a3b2a9" stroke="#0f1512" stroke-width="2"/><circle cx="0" cy="42" r="10" fill="${C.steel2}"/></g>`;
+const wheel=([x,y])=>`<circle cx="${x}" cy="${y}" r="28" fill="${C.pad}" stroke="#a3b2a9" stroke-width="7"/><circle cx="${x}" cy="${y}" r="7" fill="${C.lt}"/>`;
+/* legs of the front figure when they are not straight: hip, knee, ankle, for the right of the picture; the left mirrors them */
+const legs=(hi,H,K,A)=>{const c=m=>hi.main.includes(m)?C.main:hi.help.includes(m)?C.help:C.mus,t=fr(H,K),s=fr(K,A),g=`<path d="M${A[0]-9} ${A[1]-6}C${A[0]-13} ${A[1]+8} ${A[0]-13} ${A[1]+18} ${A[0]-9} ${A[1]+19}H${A[0]+16}C${A[0]+18} ${A[1]+12} ${A[0]+11} ${A[1]+4} ${A[0]+9} ${A[1]-6}Z" fill="${C.mus}"/>`
+ +sh(s,[[-.1,0],[-.02,12],[.25,15],[.6,11],[1,8],[1.04,0],[1,-8],[.6,-11],[.25,-14],[-.02,-12]],C.sil)+sh(s,[[.12,7],[.3,11],[.6,6],[.7,3],[.3,3]],c('ca'))+sh(s,[[.12,-7],[.3,-10],[.6,-6],[.7,-3],[.3,-3]],c('ca'))
+ +sh(t,[[-.14,0],[-.05,17],[.3,20],[.7,16],[1,12],[1.12,0],[1,-12],[.7,-16],[.3,-20],[-.05,-17]],C.sil)+sh(t,[[.02,0],[.08,-13],[.4,-16],[.85,-9],[.7,-1],[.4,1]],c('qu'))+sh(t,[[.05,4],[.12,13],[.45,16],[.88,9],[.8,3],[.45,3]],c('qu'));
+ return g+`<g transform="matrix(-1 0 0 1 200 0)">${g}</g>`};
+/* the front figure's upper body, moved down by y and made k as tall when it leans toward you. Its head keeps its shape */
+const topHalf=(F,hi,y,k,a)=>{const q=([x,b])=>[x,(b-y)/k],o={...a,cut:1,E:q(a.E),W:q(a.W)};if(a.L)o.L=a.L.map(q);const e='<ellipse cx="100" cy="28" rx="16" ry="21"';return`<g transform="translate(0 ${y}) scale(1 ${k})">${front(F,hi,o).replace(e,`<ellipse cx="100" cy="${f1(62-34/k)}" rx="16" ry="${f1(21/k)}"`)}</g>`};
+const sumo=(F,h,n)=>{const by=n?214:352,b=`<path d="M-60 ${by}H260" stroke="${C.lt}" stroke-width="6"/>`+[-46,232].map(x=>`<rect x="${x}" y="${by-50}" width="14" height="100" rx="4" fill="#1f5fae"/>`).join('');
+ return n?legs(h,[118,222],[150,300],[176,383])+topHalf(F,h,6,1,{E:[142,150],W:[132,212]})+b+[68,132].map(x=>`<circle cx="${x}" cy="${by}" r="8" fill="${C.mus}"/>`).join('')
+ :topHalf(F,h,190,.52,{E:[136,292],W:[128,350]})+legs(h,[118,300],[180,298],[184,383])+b+[72,128].map(x=>`<circle cx="${x}" cy="${by}" r="8" fill="${C.mus}"/>`).join('')+arrow([280,300],[280,222])};
+const abd=(F,h,n)=>{const K=n?[182,262]:[126,266],A=n?[190,362]:[124,364],p=x=>pad(x-7,K[1]-26,14,52);
+ return pad(56,44,88,190)+pad(40,226,120,20)+ln('M100 246V384M60 386H140',10)+topHalf(F,h,6,1,{E:[156,150],W:[156,212]})+legs(h,[118,228],K,A)+[0,1].map(m=>`<path d="M124 190C134 194 141 206 139 220C137 228 130 226 127 216C124 206 122 196 124 190Z" fill="${C.main}"${m?' transform="matrix(-1 0 0 1 200 0)"':''}/>`).join('')+p(K[0]+22)+p(178-K[0])+(n?'':arrow([172,300],[220,300])+arrow([28,300],[-20,300]))};
+const shrugs=(F,h,n)=>{const y=n?22:0;return front(F,h,{up:y,E:[151,143-y],W:[156,202-y],top:db([156,210-y],90)+db([44,210-y],90)+(n?'':arrow([204,130],[204,80]))})};
+const twist=(F,h,m)=>{const g=topHalf(F,h,76,1,{E:[174,204],W:[180,250],L:[[80,222],[24,246]]})+legs(h,[116,292],[134,250],[128,320])+dbEnd([180,250]);return'<path d="M-200 339H500V600H-200Z" fill="#1f2b25"/>'+(m?`<g transform="matrix(-1 0 0 1 200 0)">${g}</g>`+arrow([60,56],[140,56]):g)};
 const M={
 squat:[V0,h=>{const p={...stand,S:[141,42],E:[118,98],W:[122,42],N:[150,14],G:[124,164,0]},B=[121,40];return side(p,h,{back:plate(B),top:barEnd(B)+arrow([232,130],[232,208])})},
  h=>{const p={A:A0,K:[183,270],H:[84,280],S:[156,185],E:[118,222],W:[138,172],N:[178,163],tilt:8,G:[80,281,-50]},B=[136,171];return side(p,h,{back:plate(B),top:barEnd(B)})}],
@@ -137,7 +155,7 @@ deadhang:[TALL,h=>side({...hang,K:[126,246],A:[120,343],f:0},h,{back:pull+`<path
 wallsit:[V0,h=>side({S:[72,56],H:[72,174],A:[128,355],W:[82,178]},h,{back:wall,top:arrow([222,130],[222,208])}),h=>side({S:[72,146],H:[72,264],K:[171,260],A:[172,355],W:[104,250],E:[72,206]},h,{back:wall})],
 carry:[V0,h=>side({...stand,W:[146,164]},h,{top:db([146,164])+arrow([190,250],[262,250])}),h=>side({H:[136,164],S:[146,46],A:[190,351],f:-12,A2:[74,340],f2:36,W:[150,170]},h,{top:db([150,170])})],
 chestpress:['0 0 300 400',...[[[104,206],[166,194],0],[[188,170],[250,174],46]].map(([E,W,l],n)=>h=>press({A:[212,355],K:[218,262],H:[126,274],S:[126,160],N:[134,130],tilt:0,G:[121,276,-60],E,W},l,h)+(n?'':arrow([196,214],[245,214])))],
-/* not in the library: shown for people's own or imported exercises, by name (HOW in index.html) */
+/* burpee, chinup, hacksquat and preacher are in the library; the rest are shown for people's own or imported exercises, by name (HOW in index.html) */
 floorcrunch:[WIDE,...[[[52,346],-70],[[62,300],-46]].map(([S,tilt],n)=>h=>{const H=[170,346],F=fr(S,H);return side({S,H,A:[262,355],E:F(.46,34),W:F(.1,32),tilt},h,{top:n?'':arrow([66,276],[92,232])})})],
 barlunge:[V0,h=>{const B=[121,38];return side({...stand,E:[118,96],W:[122,40]},h,{back:plate(B),top:barEnd(B)+arrow([232,250],[292,250])})},h=>{const B=[116,134];return side({H:[132,254],S:[136,136],A:[208,355],A2:[44,331],f2:40,W:[117,136],E:[113,192]},h,{back:plate(B),top:barEnd(B)})}],
 burpee:['-35 0 410 410',h=>side({A:[6,328],f:88,S:[306,240],H:[196,274],K:[101,300],W:[310,360],tilt:62},h),h=>side({A:[122,306],f:32,K:[134,210],H:[128,112],S:[136,-6],W:[156,-126],tilt:-6},h,{top:arrow([222,150],[222,70])}),'-90 -165 560 560'],
@@ -158,10 +176,53 @@ preacher:[SQ0,...[[222,232],[196,134]].map((W,n)=>h=>side({...sit,S:[134,151],E:
 hammerpress:[SQ0,h=>{const W=[96,138];return side({...lie,W},h,{back:bench,top:db(W)+arrow([190,130],[190,196])})},h=>{const W=[122,226];return side({...lie,W,E:[122,286]},h,{back:bench,top:db(W)})}],
 singlepush:[V0,...[[184,70],[162,160]].map((W,n)=>h=>side({...stand,W,E:[133,102],W2:[156,166]},h,{back:ln('M270 366V-30H196',10)+ln('M220 367H290',9)+cable([196,-22],W)+pulley([196,-22]),top:barHandle(W)+(n?'':arrow([228,80],[228,146]))}))],
 machshoulder:[V0,...[[[152,134],[134,196]],[[134,28]]].map(([W,E],n)=>h=>side({...sit,W,...(E?{E}:{})},h,{back:ln('M36 366V20',12)+ln('M20 367H190',9)+seat+backrest+ln('M84 290V366',9)+ln(`M36 90L${W[0]} ${W[1]}`,8,C.steel)+pulley([36,90]),top:barHandle(W)+(n?'':arrow([230,130],[230,60]))}))],
-inclinepress:[SQ0,...[[[134,196],[116,252]],[[150,112]]].map(([W,E],n)=>h=>side({...inc,W,...(E?{E}:{})},h,{back:ln('M40 366V110',12)+incB+ln(`M40 130L${W[0]} ${W[1]}`,8,C.steel)+pulley([40,130]),top:barHandle(W)+(n?'':arrow([222,190],[236,130]))}))]
+inclinepress:[SQ0,...[[[134,196],[116,252]],[[150,112]]].map(([W,E],n)=>h=>side({...inc,W,...(E?{E}:{})},h,{back:ln('M40 366V110',12)+incB+ln(`M40 130L${W[0]} ${W[1]}`,8,C.steel)+pulley([40,130]),top:barHandle(W)+(n?'':arrow([222,190],[236,130]))}))],
+/* ---- the Olympic lifts and the power moves around them. They take four to six pictures, in order: M is view box, then one drawing for each picture ---- */
+/* bar in front of the body: B is the bar, p the pose */
+...(()=>{const oly=(p,B,hi,x='')=>side({...p,W:p.W||B},hi,{back:plate(B),top:barEnd(B)+x}),up=arrow([276,250],[276,170]),dn=arrow([276,90],[276,160]),
+ start=h=>oly({...dl,tilt:30},dl.W,h,up),
+ /* snatch: hands wide, so the back starts flatter and the arms look shorter from the side */
+ wideStart=h=>oly({A:[130,355],H:[82,246],S:[192,222],E:[182,272],tilt:36},dl.W,h,up),
+ hangS=h=>oly({A:A0,H:[96,184],S:[186,112],E:[180,176],tilt:32},[176,236],h,up),
+ onToes=(by,E)=>h=>{const A=on([164,372],38);return oly({A,f:38,K:[A[0]+12,A[1]-97],H:[A[0]+10,A[1]-196],S:[A[0]+2,A[1]-320],E:[A[0]+E[0],A[1]+E[1]],tilt:-4},[A[0]+by[0],A[1]+by[1]],h,arrow([276,190],[276,100]))},
+ pull=onToes([32,-208],[4,-262]),widePull=onToes([30,-226],[-2,-268]),
+ rack=(x='')=>h=>oly({...stand,E:[196,54],W:[166,34],N:[148,11]},[166,36],h,x),
+ rackDip=(x='')=>h=>oly({A:A0,K:[172,262],H:[112,182],S:[136,68],E:[190,82],W:[162,62],N:[143,39],tilt:0},[162,64],h,x),
+ deep=h=>oly({A:A0,H:[90,280],S:[138,172],E:[193,186],W:[164,164],tilt:2},[164,166],h,arrow([276,210],[276,130])),
+ half=h=>oly({A:A0,K:[180,264],H:[96,214],S:[138,102],E:[193,116],W:[164,94],tilt:2},[164,96],h,arrow([276,190],[276,110])),
+ lock=h=>oly(stand,[146,-86],h),
+ lockDip=h=>oly({A:A0,K:[172,262],H:[112,182],S:[136,68]},[142,-58],h,arrow([276,120],[276,50])),
+ split=h=>oly({H:[132,216],S:[136,98],A:[214,355],K:[210,258],A2:[34,334],f2:44,K2:[92,276]},[140,-28],h,arrow([276,120],[276,50])),
+ ohsq=h=>oly({A:A0,H:[88,278],S:[142,174],N:[154,146],tilt:4},[132,48],h,arrow([276,210],[276,130])),
+ ohhalf=h=>oly({A:A0,K:[180,264],H:[98,212],S:[138,100],N:[148,72]},[136,-26],h,arrow([276,150],[276,80])),
+ V=OLY;
+return{
+cleanjerk:[V,start,pull,deep,rack(dn),split,lock],
+powerclean:[V,start,pull,half,rack()],
+hangclean:[V,hangS,pull,deep,rack()],
+snatch:[V,wideStart,widePull,ohsq,lock],
+powersnatch:[V,wideStart,widePull,ohhalf,lock],
+pushpress:[V,rack(dn),rackDip(arrow([276,130],[276,50])),h=>{const A=on([164,372],24);return oly({A,f:24,K:[A[0]+8,A[1]-98],H:[A[0]+4,A[1]-197],S:[A[0]+8,A[1]-315],E:[A[0]+52,A[1]-332],tilt:-8},[A[0]+38,A[1]-392],h,arrow([276,60],[276,-20]))},lock],
+pushjerk:[V,rack(dn),rackDip(arrow([276,130],[276,50])),lockDip,lock],
+thruster:[V,rack(dn),deep,h=>rackDip(arrow([276,60],[276,-20]))(h),lock]}})(),
+/* a kettlebell hanging from the hand at W, turned by r */
+kbswing:['0 -45 350 448',h=>{const W=[112,262];return side({A:A0,H:[78,196],S:[176,130],E:[146,200],W,tilt:40},h,{mid:kb(W,28),top:arrow([210,236],[262,176])})},h=>{const W=[262,62];return side({...stand,W},h,{top:kb(W,-82)})}],
+goblet:[V0,h=>{const W=[172,84];return side({...stand,S:[139,40],E:[158,108],W},h,{mid:kb([172,68],0),top:arrow([246,130],[246,208])})},h=>{return side({A:A0,H:[88,280],S:[140,172],E:[172,238],W:[178,210],tilt:2},h,{mid:kb([178,194],0)})}],
+boxjump:['-90 -60 470 470',h=>side({A:[60,355],K:[108,268],H:[22,216],S:[100,128],E:[46,158],W:[-6,192],tilt:26},h,{back:box,top:arrow([128,150],[196,84])}),h=>side({A:[256,235],K:[306,146],H:[222,104],S:[286,6],E:[318,60],W:[356,20],tilt:14},h,{back:box})],
+sumodl:['-100 -20 400 440',...[0,1].map(n=>(h,F)=>floorF+sumo(F,h,n))],
+trapbar:[V0,...[[{A:[134,355],H:[86,246],S:[176,192],W:[152,316],tilt:28},[152,318]],[{...stand,W:[146,164]},[146,164]]].map(([p,W],n)=>h=>side(p,h,{back:plate(W),mid:ln(`M${W[0]-58} ${W[1]}H${W[0]+58}`,8,C.steel),top:barEnd(W)+(n?'':arrow([276,290],[276,212]))}))],
+goodmorning:[V0,h=>{const B=[121,40];return side({...stand,S:[141,42],E:[118,98],W:[122,42],N:[150,14]},h,{back:plate(B),top:barEnd(B)+arrow([256,60],[256,138])})},h=>{const B=[184,128];return side({A:A0,K:[142,256],H:[84,172],S:[196,142],E:[158,176],W:[186,130],N:[226,142],tilt:62},h,{back:plate(B),top:barEnd(B)})}],
+stepup:[TALL,h=>side({H:[122,170],S:[142,53],K:[210,176],A:[204,269],A2:[112,355],K2:[134,262],W:[146,174]},h,{back:step,top:db([146,174])+arrow([280,130],[280,50])}),h=>side({H:[196,72],S:[202,-46],K:[204,171],A:[200,269],K2:[214,170],A2:[186,267],f2:6,W:[206,78]},h,{back:step,top:db([206,78])})],
+abduction:['-50 -10 300 420',...[0,1].map(n=>(h,F)=>abd(F,h,n))],
+tbar:['-30 20 400 400',...[[204,234],[160,178]].map((W,n)=>h=>side({A:A0,H:[92,174],S:[196,118],W,tilt:48},h,{back:ln(`M-14 362L${add(W,rot([64,0],deg(W[0]+14,W[1]-362)))}`,8,C.steel)+plate(add(W,rot([46,0],deg(W[0]+14,W[1]-362))),38)+`<circle cx="-14" cy="360" r="10" fill="${C.steel2}"/>`,top:barHandle(W)+(n?'':arrow([316,250],[316,180]))}))],
+shrug:[FR,...[0,1].map(n=>(h,F)=>floorF+shrugs(F,h,n))],
+arnold:[V0,h=>{const W=[166,142];return side({...sit,W,E:[158,200]},h,{back:seat+backrest+ln('M84 290V366',9),top:db(W,0)+arrow([246,130],[246,60])})},h=>{const W=[128,26];return side({...sit,W},h,{back:seat+backrest+ln('M84 290V366',9),top:dbEnd(W)})}],
+closebench:[SQ0,h=>{const W=[96,138];return side({...lie,W},h,{back:bench+plate(W),top:barEnd(W)+arrow([190,130],[190,196])})},h=>{const W=[134,226];return side({...lie,W,E:[146,284]},h,{back:bench+plate(W),top:barEnd(W)})}],
+abwheel:['-35 90 460 320',h=>side({A:[14,352],f:86,K:[112,356],H:[104,258],S:[196,208],E:[204,272],W:[212,334],tilt:62},h,{top:wheel([212,342])+arrow([262,300],[330,300])}),h=>side({A:[14,352],f:86,K:[112,356],H:[182,288],S:[290,316],E:[338,322],W:[372,340],N:[316,326],tilt:84},h,{top:wheel([376,344])})],
+twist:['-80 30 360 340',(h,F)=>twist(F,h,1),(h,F)=>twist(F,h,0)]
 };
 const wall=`<path d="M-60 -200H44V372H-60Z" fill="${C.steel2}" opacity=".55"/>`,floorF='<path d="M-200 402H500V600H-200Z" fill="#1f2b25"/>';
-/* cues: picture 1 | picture 2. A name before a colon replaces Start or Finish */
+/* cues: one for each picture, split by |. A name before a colon replaces Start or Finish */
 const T={};`squat=Bar on your upper back, feet about shoulder width, chest up.|Bottom: Hips about level with your knees, heels flat. Then stand up.
 frontsquat=Bar across the front of your shoulders, elbows high.|Bottom: Sit straight down, elbows still up and heels flat. Then stand up.
 bulgarian=Back foot on a bench, most of your weight on the front leg.|Bottom: Lower until the front thigh is about level. Push up through the front heel.
@@ -228,8 +289,30 @@ seathammer=Sit tall, arms long, palms facing each other.|Finish: Curl up with yo
 hammerpress=On a bench, dumbbells over your chest, palms facing each other.|Bottom: Lower them beside your chest, elbows close to your body. Then push up.
 singlepush=One hand on the cable, elbow by your side, forearm up.|Finish: Push down until your arm is straight, elbow still. Return slowly.
 machshoulder=Handles at shoulder height, back flat on the pad.|Finish: Press up until your arms are almost straight, then lower slowly.
-inclinepress=Handles beside your upper chest, back flat on the pad.|Finish: Push up until your arms are almost straight, then come back slowly.`.split('\n').forEach(l=>{const i=l.indexOf('=');T[l.slice(0,i)]=l.slice(i+1).split('|').map((t,n)=>{const m=/^([A-Z][a-z ]+): (.*)$/.exec(t);return m?[m[1],m[2]]:[n?'Finish':'Start',t]})});
+inclinepress=Handles beside your upper chest, back flat on the pad.|Finish: Push up until your arms are almost straight, then come back slowly.
+cleanjerk=Bar over the middle of your feet, back flat, arms long.|Pull: Stand up fast and shrug, bar close to your body.|Catch: Drop under the bar and catch it on your shoulders, elbows high.|Stand: Stand up with the bar on your shoulders. Take a breath.|Jerk: Dip your knees, drive the bar up and land with your feet split, arms straight.|Finish: Bring your feet together, bar steady overhead.
+powerclean=Bar over the middle of your feet, back flat, arms long.|Pull: Stand up fast and shrug, bar close to your body.|Catch: Bend your knees a little and catch the bar on your shoulders, elbows high.|Finish: Stand tall with the bar on your shoulders.
+hangclean=Stand with the bar, then push your hips back until it is just above your knees.|Pull: Stand up fast and shrug, bar close to your body.|Catch: Drop under the bar and catch it on your shoulders, elbows high.|Finish: Stand tall with the bar on your shoulders.
+snatch=Hands wide on the bar, back flat, arms long.|Pull: Stand up fast and shrug, bar close to your body.|Catch: Drop into a squat and catch the bar overhead, arms straight.|Finish: Stand up with the bar steady overhead.
+powersnatch=Hands wide on the bar, back flat, arms long.|Pull: Stand up fast and shrug, bar close to your body.|Catch: Bend your knees a little and catch the bar overhead, arms straight.|Finish: Stand up with the bar steady overhead.
+pushpress=Bar on the front of your shoulders, stomach tight.|Dip: Bend your knees a little, chest up and heels flat.|Drive: Push hard with your legs and send the bar up.|Finish: Press until your arms are straight, knees straight.
+pushjerk=Bar on the front of your shoulders, stomach tight.|Dip: Bend your knees a little, chest up, then drive the bar up.|Catch: Drop under the bar with your knees bent and arms straight.|Finish: Stand tall with the bar steady overhead.
+thruster=Bar on the front of your shoulders, elbows up.|Bottom: Squat down, elbows up and heels flat.|Drive: Stand up fast and use that speed to start the press.|Finish: Press until your arms are straight. Lower to your shoulders and repeat.
+kbswing=Hips back, back flat, kettlebell between your legs.|Finish: Snap your hips forward and let it swing to chest height. Then let it fall back.
+goblet=Hold the weight against your chest, elbows down.|Bottom: Sit down between your knees, heels flat, chest up. Then stand up.
+boxjump=Stand close to the box, bend your knees and swing your arms back.|Land: Land softly with your whole foot on the box. Stand up, then step down.
+sumodl=Feet wide, toes out, hands inside your knees, back straight.|Finish: Push the floor away and stand tall, bar close to your legs.
+trapbar=Stand inside the bar, hips back, back straight, arms long.|Finish: Push the floor away and stand tall, shoulders back.
+goodmorning=Bar on your upper back, knees soft.|Bottom: Push your hips back until you feel the back of your thighs, back straight. Then stand up.
+stepup=One whole foot on the step, a dumbbell in each hand.|Finish: Push through that foot until you stand on the step. Step down slowly.
+abduction=Sit tall, pads on the outside of your knees.|Finish: Push your knees apart, pause, then return slowly.
+tbar=Hips back, back flat, arms long.|Finish: Pull the handle to your belly, then lower it slowly.
+shrug=Stand tall, a dumbbell in each hand, arms long.|Finish: Lift your shoulders toward your ears, pause, then lower slowly.
+arnold=Dumbbells in front of your shoulders, palms facing you.|Finish: Turn your palms forward as you press up. Lower the same way.
+closebench=Hands about shoulder width, bar above your shoulders, arms straight.|Bottom: Lower the bar to your lower chest, elbows close to your body. Then push up.
+abwheel=On your knees, hands on the wheel under your shoulders.|Finish: Roll forward as far as you can with your back flat. Then pull back.
+twist=Sit and lean back a little, weight to one side.|Other side: Turn your shoulders and take the weight across. That is one rep.`.split('\n').forEach(l=>{const i=l.indexOf('=');T[l.slice(0,i)]=l.slice(i+1).split('|').map((t,n)=>{const m=/^([A-Z][a-z ]+): (.*)$/.exec(t);return m?[m[1],m[2]]:[n?'Finish':'Start',t]})});
 const list=(ms,MU)=>{const s=ms.map(m=>MU[m]).join(', ');return s[0]+s.slice(1).toLowerCase()};
 return{has:id=>!!M[id]&&!!T[id],ids:Object.keys(M),C,cues:id=>T[id],
- /* pics(id, [main, helping], front and back figures) gives the two drawings */
- pics(id,w,F){const[vb,a,b,vb2]=M[id],h={main:w[0],help:w[1]};return[a,b].map((d,i)=>`<svg viewBox="${i&&vb2||vb}" role="img" aria-label="${T[id][i][0]}. ${T[id][i][1]}">${d(h,F)}</svg>`)},list}})();
+ /* pics(id, [main, helping], front and back figures) gives the drawings, in order */
+ pics(id,w,F){const[vb,...a]=M[id],v2=typeof a.at(-1)==='string'&&a.pop(),h={main:w[0],help:w[1]};return a.map((d,i)=>`<svg viewBox="${i&&v2||vb}" role="img" aria-label="${T[id][i][0]}. ${T[id][i][1]}">${d(h,F)}</svg>`)},list}})();
