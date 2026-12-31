@@ -1,3 +1,9 @@
+e5.woff2: Dela Gothic One
+
+Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
+SIL Open Font License, Version 1.1, the same text as below.
+
+
 e1.woff2: zen-antique
 
 Copyright 2021 The Zen Antique Project Authors (https://github.com/googlefonts/zen-antique)
