@@ -95,6 +95,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ==== bahianita ====
 Copyright 2018 The Bahianita Project Authors (https://github.com/Omnibus-Type/Bahiana/Bahianita)
+Changed for this app: the mark inside the zero was taken out.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
