@@ -1,7 +1,6 @@
-greek.woff2: Caesar Dressing
+greek.woff2: Cinzel
 
-Copyright (c) 2011, Open Window (https://profiles.google.com/openwindowfonts/about),
-with Reserved Font Name "Caesar Dressing".
+Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
