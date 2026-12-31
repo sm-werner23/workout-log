@@ -681,8 +681,8 @@ const unlocked=w=>{const k=wonAt(w);return k&&runs().at[w]===ON()?`<div class="u
 const SOON=[['in','i5','Condor',['bench',1]],['az','z5','Tenochtitlan',['squat',1.5]],['gk','g5','Battle of Salamis',['deadlift',2]],['jp','e5','Siege of Osaka',['deadlift',2.5]]],LIFT={bench:'Bench',squat:'Squat',deadlift:'Deadlift'};
 const EPICS=(l=>l.sort((a,b)=>a.x-b.x||a.o-b.o))([...Object.keys(LOOKS).flatMap(k=>LOOKS[k].filter(q=>q[4]).map(q=>[k,q[0],q[1],q[4]])),...SOON.map(q=>[...q,1])].map(([k,i,n,[l,m],soon])=>({k,i,n,l,m,soon,o:Object.keys(LIFT).indexOf(l),x:m-{bench:0,squat:.5,deadlift:1}[l]})));
 let eps={};try{eps=JSON.parse(localStorage.getItem('workoutepic'))||{}}catch{}const epKeep=()=>{try{localStorage.setItem('workoutepic',JSON.stringify(eps))}catch{}};
-/* your own or imported exercise counts when it is the same barbell lift under another name */
-const epSets=l=>Object.keys(index().by).filter(i=>i===l||(EX(i).k==='b'&&howId(EX(i))===l)).flatMap(i=>hist(i).flatMap(d=>work(rawOn(d.k)).filter(s=>s.ex===i&&s.r>0&&s.w>0).map(s=>({...s,d:d.k}))));
+/* your own or imported exercise counts when it is the same barbell lift under another name. A sumo deadlift is a deadlift */
+const epSets=l=>Object.keys(index().by).filter(i=>i===l||(EX(i).k==='b'&&(h=>h===l||(l==='deadlift'&&h==='sumodl'))(howId(EX(i))))).flatMap(i=>hist(i).flatMap(d=>work(rawOn(d.k)).filter(s=>s.ex===i&&s.r>0&&s.w>0).map(s=>({...s,d:d.k}))));
 const epGoal=(m,e,u)=>{const z=u==='kg'?2.5:5;return Math.floor((m*conv(e,u).w+.01)/z)*z},bwNear=d=>{let b=null,n=1/0;for(const e of D.bw?.list||[]){const q=Math.abs(gap(e.d,d));if(q<n||(q===n&&e.d<=d)){n=q;b=e}}return b};
 const epWin=e=>{let b=null;for(const s of epSets(e.l)){const u=s.m||'lb',w=bwNear(s.d);if(w&&s.w>=epGoal(e.m,w,u)&&(!b||s.t<b.t))b=s}return b};
 /* looks for scenes just won, and returns them. seen: with a set's id, first takes back what only that set had won */
