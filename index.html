@@ -531,7 +531,7 @@ const TH=()=>['gk','in','sp','jp','az','vk'].find(c=>document.documentElement.cl
 const orn=()=>TH()?`<circle cx="150" cy="150" r="153" fill="var(--hub)"/>`:'';
 const scene=t=>`<div class="scene">${t}</div>`;
 /* the four themes are won by weeks in a row. Once won they stay, whatever the streak does later. Nothing changes look by itself */
-const WON={in:[2,'Incan'],az:[4,'Azteca'],gk:[8,'Athenian'],sp:[12,'Spartan'],vk:[26,'Viking'],jp:[52,'Japanese']},wonAt=w=>Object.keys(WON).find(k=>WON[k][0]===w),emb=(k,z='sm',c='')=>`<img class="emb ${c}" src="art/mile-${k}-${z}.webp" alt="">`;
+const WON={in:[2,'Incan'],az:[4,'Azteca'],gk:[8,'Athenian'],sp:[12,'Spartan'],vk:[26,'Viking'],jp:[52,'Samurai']},wonAt=w=>Object.keys(WON).find(k=>WON[k][0]===w),emb=(k,z='sm',c='')=>`<img class="emb ${c}" src="art/mile-${k}-${z}.webp" alt="">`;
 /* the most weeks in a row so far, kept apart from the log so a later change of goal takes nothing away */
 const topw=()=>{let b=0;const t=runs().top;try{b=+localStorage.getItem('workoutweeks')||0;if(t>b)localStorage.setItem('workoutweeks',t)}catch{}return Math.max(b,t)};
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-label="Locked"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
