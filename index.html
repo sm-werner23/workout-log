@@ -674,7 +674,7 @@ const unlocked=w=>{const k=wonAt(w);return k&&runs().at[w]===ON()?`<div class="u
 /* ---- epic scenes: one per theme, won by a lift measured against body weight ----
    Any logged set counts, warm-ups don't, and there are no estimates. It is measured against the body weight logged nearest that day, and the goal is rounded
    down to a weight plates can make. Once won it stays, whatever you weigh later; only undoing, changing or deleting the very set that won it takes it back */
-const SOON=[['in','i5','Condor',['bench',1]],['az','z5','Feathered serpent',['squat',1.5]],['gk','g5','Warship',['deadlift',2]],['jp','e5','Battle at sea',['deadlift',2.5]]],LIFT={bench:'Bench',squat:'Squat',deadlift:'Deadlift'};
+const SOON=[['in','i5','Condor',['bench',1]],['az','z5','Tenochtitlan',['squat',1.5]],['gk','g5','Battle of Salamis',['deadlift',2]],['jp','e5','Siege of Osaka',['deadlift',2.5]]],LIFT={bench:'Bench',squat:'Squat',deadlift:'Deadlift'};
 const EPICS=(l=>l.sort((a,b)=>a.x-b.x||a.o-b.o))([...Object.keys(LOOKS).flatMap(k=>LOOKS[k].filter(q=>q[4]).map(q=>[k,q[0],q[1],q[4]])),...SOON.map(q=>[...q,1])].map(([k,i,n,[l,m],soon])=>({k,i,n,l,m,soon,o:Object.keys(LIFT).indexOf(l),x:m-{bench:0,squat:.5,deadlift:1}[l]})));
 let eps={};try{eps=JSON.parse(localStorage.getItem('workoutepic'))||{}}catch{}const epKeep=()=>{try{localStorage.setItem('workoutepic',JSON.stringify(eps))}catch{}};
 /* your own or imported exercise counts when it is the same barbell lift under another name */
