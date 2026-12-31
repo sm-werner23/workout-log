@@ -1,6 +1,7 @@
-greek.woff2: Cinzel
+greek.woff2: Caesar Dressing
 
-Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+Copyright (c) 2011, Open Window (https://profiles.google.com/openwindowfonts/about),
+with Reserved Font Name "Caesar Dressing".
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -98,9 +99,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 ==========
 
 
-spartan.woff2: Piedra
+spartan.woff2: Staatliches
 
-Copyright (c) 2011 Angel Koziupa (sudtipos@sudtipos.com),
+Copyright 2018 The Staatliches Authors (https://github.com/googlefonts/staatliches)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
