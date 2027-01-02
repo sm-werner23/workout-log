@@ -433,7 +433,20 @@ svg.bn{overflow:visible}
 .jp.e5.lt{--bg:#f5e7c8;--card:#fffbf2;--up:#ead9bb;--line:#e4d9c5;--ink:#1f1408;--mute:#432c0c;--act:#8c1f1a;--on:#ffffff;--good:#573d0c;--ong:#ffffff;--inv:#fffbf2;--bad:#8c1712;--gr:#8a6114;--sil:#e2d6c0;--rs:#ccbb9c;--rc:#e58d78;--met:#eae0ce;--dim:#6b4c1c;--tr:#8c1f1a;--tr2:#8c1f1a;--tro:#ffffff;--gl:#fffbf2;--ge:#e2d6c0;--gs:#3a230033;--sel:#ead9bb;--strip:#1f1408;--ln:#0000;--art:url(art/eng-e5-head-light.webp);--stk:url(art/eng-e5-streak-light.webp);--leaf:url(art/eng-e5-leaf-light.webp);--hub:none;--ring:#c2362f;--jt:#b92f28;--edge:#a87a2c}
 @media(max-width:360px){.jp:is(.e1,.e2,.e3,.e4,.e5) .scene{background-size:348px auto}}
 /* end of the Samurai looks */
-</style></head><body>
+/*SAGA css*/
+/* ==== your saga: a page per theme (art/saga-<theme>.webp), always light, with the theme's own lettering ==== */
+.sg{--si:#24180f;--sr:#8f2f1c;--sb:#e6d2a6;background:var(--sb) padding-box;position:relative;margin:0 -14px 16px;padding:0;border:solid #0000;border-width:55px 24px;border-image:url(art/saga-vk.webp) 110 48 fill/55px 24px/0 stretch round;color:var(--si);font:500 18px/1.5 Barlow,sans-serif}
+.sg-gk{--si:#1d2146;--sr:#8f441c;--sb:#ead9ae;border-image-source:url(art/saga-gk.webp)}.sg-sp{--si:#24130f;--sr:#9c2420;--sb:#e7d3ac;border-image-source:url(art/saga-sp.webp)}.sg-in{--si:#2a1d16;--sr:#a92f25;--sb:#efe2c4;border-image-source:url(art/saga-in.webp)}.sg-az{--si:#2a1a12;--sr:#a5341b;--sb:#ecdcb6;border-image-source:url(art/saga-az.webp)}.sg-jp{--si:#2b2036;--sr:#58398a;--sb:#f1e8d2;border-image-source:url(art/saga-jp.webp)}.sg-cs{--si:#1b2620;--sr:#236a42;--sb:#f2efe4;--hd:var(--num);border-image-source:url(art/saga-cs.webp)}
+.sg>*{margin-left:12px;margin-right:12px}.sg .sgi{height:min(188px,46vw);margin:0 0 2px;background:var(--art,none) right bottom/auto 100% no-repeat;mix-blend-mode:multiply}.sg .sgi{width:min(290px,71vw);margin:0 auto 2px;-webkit-mask:linear-gradient(90deg,#0000,#000 6%,#000 95%,#0000);mask:linear-gradient(90deg,#0000,#000 6%,#000 95%,#0000)}.sg.sg-cs .sgi{height:auto;-webkit-mask:none;mask:none}.sgy h2{white-space:nowrap}.pic.sgc{aspect-ratio:auto;min-height:300px;background:none;max-width:min(300px,38vh)}.sg .sgi svg{display:block;width:100%;height:auto}
+.sg h3{margin:12px 12px 14px;text-align:center;font:400 38px/1.08 var(--hd);color:var(--sr);text-wrap:balance}.sg-cs h3{font-weight:700}.sg h3 small{display:block;margin-bottom:6px;font:500 16px/1.3 Barlow,sans-serif;color:var(--si);opacity:.8}
+.sg p{margin-bottom:11px;text-wrap:pretty;overflow-wrap:break-word}.sg .cap{float:left;display:grid;place-items:center;width:58px;height:50px;margin:4px 9px 0 0;border-radius:5px;background:var(--sr);color:var(--sb);font:400 40px/1 var(--hd)}.sg-cs .cap{font-weight:700}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sg .vs{margin:16px 12px;text-align:center;font:400 19px/1.55 var(--hd);color:var(--sr)}
+.sg dl{display:flex;justify-content:space-around;gap:8px;margin:16px 12px 2px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--si) 35%,#0000);text-align:center}.sg dd{margin:0;font:600 25px/1.1 var(--num)}.sg dt{font-size:14px;opacity:.85}
+.sgt{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}.sgt button{flex:none;display:grid;justify-items:center;gap:6px;width:80px;padding:10px 4px;border-radius:14px;font-size:14px;color:var(--mute)}.sgt .emb{width:52px;height:52px}.sgt [aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600}
+@media(orientation:landscape) and (min-width:560px) and (max-height:700px){.sg{max-width:520px;margin-inline:auto}.sg .sgi{height:200px}}
+@media(prefers-reduced-motion:no-preference){.sg.new>:is(h3,p,dl){animation:sgin .9s both}.sg.new>p:nth-of-type(1){animation-delay:.35s}.sg.new>p:nth-of-type(2){animation-delay:.9s}.sg.new>p:nth-of-type(3){animation-delay:1.45s}.sg.new>p:nth-of-type(n+4),.sg.new>dl{animation-delay:2s}@keyframes sgin{from{opacity:0}}}
+/*END SAGA css*/
+/*SAGAEND*/</style></head><body>
 <script>/* the look is set before anything is drawn. It has its own key, away from the log */
 if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('an');
 {const q=matchMedia('(prefers-color-scheme: light)'),T={gk:['#141742','#f3f4fb'],sp:['#120d0c','#f4f0ea'],in:['#1a2a1a','#f4f6ea'],jp:['#0f0e0e','#f6f3eb'],az:['#25140d','#fbf6e8'],vk:['#0b2028','#eef6f5']};
@@ -933,7 +946,7 @@ const V={
   const cell=k=>{if(k.slice(0,7)!==m)return'<span></span>';const L=setsOn(k).length,X=actsOn(k).length,d=+k.slice(8),c=`d ${k===t?'t':''} ${L?'on':X?'act':k>t?'f':k>=born&&k<t?'off':''}`,l=L||X?`, ${[L&&'lifting',X&&'other activity'].filter(Boolean).join(' and ')}`:k>=born&&k<t?', rest day':'';return k<=t?`<button class="${c}" data-a="goday" data-k="${k}" aria-label="${nice(k)}${l}">${d}${L&&X?'<i></i>':''}</button>`:`<span class="${c}">${d}</span>`};
   let rows='';for(let w=wkStart(dk(first)),e=dk(new Date(y,mo,0));w<=e;w=add(w,7)){const c=inWeek(w),ok=c>=g;rows+=`<div class="wkr ${ok?'met':''}">${Array.from({length:7},(_,i)=>cell(add(w,i))).join('')}<span class="end" ${ok?'role="img" aria-label="Goal reached this week"':''}>${ok?disc:w===wkStart(t)?`${c}/${g}`:''}</span></div>`}
   return head('Streak','<span class="ic"></span>',0)+`<div class="hero" style="text-align:center">${plateFace(s,n,g)}<h2>${s?`${s} week${s>1?'s':''} in a row`:'Start a streak this week'}</h2><p class="m">${left?s?`${more} by Saturday to keep it going`:`${more} this week to reach your goal of ${g}`:`Goal reached: ${n} workout${n>1?'s':''} this week`}</p>${nx?`<p class="nxt">${wonAt(nx[0])&&topw()<nx[0]?WON[wonAt(nx[0])][1]+' theme':nx[1]+' plate'} at ${nx[0]} week${nx[0]>1?'s':''}, ${nx[0]-s} to go</p>`:''}</div>
-  <div class="day msd"><h2>Milestones</h2><span class="m" style="font-size:14px">Longest: ${R.top} week${R.top===1?'':'s'}</span></div><div class="miles">${MILE.map(x=>{const on=R.top>=x[0],q=wonAt(x[0]),own=q&&topw()>=x[0];return`<div class="${on||own?'':'no'}"><div class="ms${on||own?'':' lk'}">${q?emb(q):medal(x,1)}${on||own?'':'<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-label="Locked"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>'}</div><b>${q?WON[q][1]:x[1]}</b><small>${on?kd(R.at[x[0]]).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'2-digit'}).replace(/, (\d+)$/," ’$1"):x[0]+' week'+(x[0]>1?'s':'')}</small></div>`}).join('')}</div><div class="list lks"><button class="row" data-a="wall"><span><b>Trophy wall</b><small>Your epics, best lifts and plates</small></span>${ARR}</button><button class="row" data-a="year"><span><b>Year in training</b><small>Every day, coloured by how much you lifted</small></span>${ARR}</button></div>
+  <div class="day msd"><h2>Milestones</h2><span class="m" style="font-size:14px">Longest: ${R.top} week${R.top===1?'':'s'}</span></div><div class="miles">${MILE.map(x=>{const on=R.top>=x[0],q=wonAt(x[0]),own=q&&topw()>=x[0];return`<div class="${on||own?'':'no'}"><div class="ms${on||own?'':' lk'}">${q?emb(q):medal(x,1)}${on||own?'':'<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-label="Locked"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>'}</div><b>${q?WON[q][1]:x[1]}</b><small>${on?kd(R.at[x[0]]).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'2-digit'}).replace(/, (\d+)$/," ’$1"):x[0]+' week'+(x[0]>1?'s':'')}</small></div>`}).join('')}</div><div class="list lks"><button class="row" data-a="wall"><span><b>Trophy wall</b><small>Your epics, best lifts and plates</small></span>${ARR}</button><button class="row" data-a="year"><span><b>Year in training</b><small>Every day, coloured by how much you lifted</small></span>${ARR}</button>${window.sgRow()}</div>
   <div class="day mth"><h2>${first.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h2><span style="display:flex">${ib('mon','arrowL','Previous month',`data-k="${sh(-1)}"`)}${sh(1)<=today().slice(0,7)?ib('mon','arrowR','Next month',`data-k="${sh(1)}"`):''}</span></div>
   <div class="cal2"><div class="wkr">${[...'SMTWTFS'].map(l=>`<small>${l}</small>`).join('')}<span></span></div>${rows}</div><div class="lg"><span><i class="d on"></i>Lifting</span><span><i class="d act"></i>Other activity</span><span><i class="d off"></i>Rest day</span><span>${disc}Weekly goal reached</span></div><p class="note">${cnt} day${cnt===1?'':'s'} trained this month</p>`},
 };
@@ -1376,6 +1389,237 @@ addEventListener('storage',e=>{if(e.key===KEY){hx=null;load();draw()}});
 let grow=0;const tall=()=>{const h=document.documentElement,f=document.activeElement;if(grow||!navigator.standalone||innerHeight<=innerWidth||f?.matches('input,textarea,select'))return;if(screen.height-innerHeight<=20)return h.classList.remove('short');
  grow=1;h.classList.remove('short');h.style.height='';h.offsetHeight;h.style.height='100vh';setTimeout(()=>{if(h.offsetHeight>innerHeight+1){h.style.height='';h.classList.add('short')}setTimeout(()=>grow=0,1500)},1500)};
 tall();const later=()=>setTimeout(tall,500);WIDE.addEventListener('change',later);addEventListener('focusout',later);addEventListener('resize',later);document.addEventListener('visibilitychange',()=>document.hidden||later());
+/*SAGA js*/
+/* ---- your saga: every finished month becomes a chapter, told from the log in the manner of a theme ----
+   Nothing is sent anywhere. sgFacts reads one month out of the log, sgWrite picks the sentences that are true for it, and the page and the picture show them.
+   The same month always gives the same words, and months next to each other use different ones. Notes and body weight are never in it */
+const SG={
+/* unit: what the total is weighed in, in lb. Each list holds ways to say one thing; {words} in braces come from the facts */
+vk:{by:'Viking',of:'a skald',unit:[800,'Icelandic horses'],
+ first:['Here the saga begins. {month} is its first leaf, and you went to the iron {times} before it was full.'],
+ back:['For {gap} the oars lay dry on the shore. In {month} you pushed the ship out again, and went to the iron {times}.','The hall had waited {gap} for your step. In {month} the door opened, and you went to the iron {times}.'],
+ strong:['Let the skald stand up for this one. In {month} you went to the iron {times}, and moved {up} more of it than in {pmonth}.','{month} was a month of heavy oars. You went to the iron {times}, and {pmonth} was left behind: {up} more was lifted.'],
+ steady:['Hear of {month}. You went to the iron {times}, as a crew goes to its oars, without being asked.','They asked the skald what you did in {month}. The answer was short. You lifted, {times}.','No storm and no feast marked {month}. There was the iron, and there was you, {times}.'],
+ quiet:['{month} was low tide. You went to the iron {times}, and a ship that is kept tarred still floats.','Even Odin hung nine nights on the tree and waited. In {month} the iron saw you {times}, and it has not forgotten you.'],
+ rec:['Then came {date}. On the {lift} you had stood at {old}. That day you took {new}, and the shields were beaten for you.','On {date} you met {new} on the {lift}. Until then {old} was the furthest you had sailed. Now it lies behind you.','The {lift} went from {old} to {new} on {date}. Such a thing is cut in stone, so it is cut here.'],
+ more:['You left old marks in your wake on the {list} too.','The {list} gave way as well.'],
+ norec:['No mark was broken. You gave the {fav} {favn} sets, and that is how the next one is paid for.','The marks stood where they were, and so did you. The {fav} had the most of you, {favn} sets.'],
+ vol:['All told you raised {vol}, the weight of {like}.','Count it up, and {vol} left the ground. That is {like}.'],
+ all:['You kept your oath in every week of it.','Not one week broke the oath.'],run:['That makes {run} weeks at the oars without a break.'],
+ some:['In {wk} of its {wks} weeks the oath was kept in full.'],
+ club:['For the first time the bar of your {clift} carried {plates} on each side. Let Thor hear of it.'],
+ trial:['On {tmiss} the {tlift} threw you at {tw}. On {tdate} you came back for it, and it went up.'],
+ sport:['Between the battles there was {sport}, {stimes}, {stime} in all.'],
+ epic:['And on {edate} your {elift} won the scene “{epic}”. That one will be sung after the fire is out.'],
+ theme:['{tweeks} weeks in a row brought you the {theme} colours.'],
+ next:['On the far shore stands {nw} on the {nlift}. It is {nleft} away. Row.','The next stone is not carved yet. It will read {nw} on the {nlift}, and {nleft} is all that is missing.'],
+ end:['The fire is low and the skald stops here. The next leaf is yours to fill.','Here this leaf ends. The iron is still in the hall.'],
+ n:{first:['Keel-Layer'],back:['Who Came Back from the Sea'],epic:['Serpent-Facer'],club:['Plate-Bearer','Wide-Bar'],many:['Breaker of Marks','Stone-Carver'],rec:['Mark-Breaker','Rune-Cutter','Far-Sailer'],all:['Oath-Keeper','Steady-Oar','the Unbroken'],trial:['Twice-Met'],sport:['Strong and Swift'],strong:['Iron-Hauler','Heavy-Oar'],steady:['Hall-Goer','Iron-Friend'],quiet:['Shore-Watcher','Ember-Keeper']}},
+sp:{by:'Spartan',of:'a Spartan',unit:[15,'bronze shields'],
+ first:['The first month. You lifted {times}. It begins.'],
+ back:['You were away {gap}. In {month} you came back and lifted {times}. Nobody asked why. You were in line.'],
+ strong:['{month}. You lifted {times}. {up} more than {pmonth}. Good.','{pmonth} was hard. {month} was harder: {up} more iron, in {times2}.'],
+ steady:['{month}. You lifted {times}. That is the report.','In {month} the line formed {times}. You were in it each time.','You lifted {times} in {month}. Others talked about it.'],
+ quiet:['{month}. You lifted {times}. A small guard still holds a gate.','{month} was short on days. You lifted {times}. The shield stayed on your arm.'],
+ rec:['{date}. The {lift}. {old} before. {new} now.','They will ask how strong. On {date}, the {lift}: {new}. It used to be {old}.','The {lift} held at {old}. On {date} it fell. {new}.'],
+ more:['The {list} fell too.','Also taken: the {list}.'],
+ norec:['No records. {favn} sets of the {fav}. Drill first, then war.','The marks held. So did you, for {favn} sets of the {fav}.'],
+ vol:['Total: {vol}. That is {like}. Bring them back, or come back on them.','You moved {vol}. Call it {like}.'],
+ all:['No week was missed. None.','Every week, the goal. Every week.'],run:['{run} weeks now. Hold the line.'],
+ some:['{wk} of {wks} weeks met the goal. Close the gap.'],
+ club:['The {clift} took {plates} on each side. A first.'],
+ trial:['{tmiss}: the {tlift} won at {tw}. {tdate}: you did.'],
+ sport:['On other days, {sport}: {stimes}, {stime}. Rest is for statues.'],
+ epic:['On {edate} your {elift} won “{epic}”. Stand in it.'],
+ theme:['{tweeks} weeks in a row. The {theme} colours are yours.'],
+ next:['Next: {nw} on the {nlift}. {nleft} to go. Come and take it.','If you add {nleft} to the {nlift}, it is {nw}. If.'],
+ end:['Enough words. Lift.','That was {month}. Form up.'],
+ n:{first:['Recruit'],back:['the Returned'],epic:['First of the Three Hundred'],club:['Bronze Arm','the Loaded Spear'],many:['Gate-Breaker','No Retreat'],rec:['Spear-Tip','Front Rank','Shield-Breaker'],all:['the Wall','Holder of the Line','Every Week'],trial:['Came and Took It'],sport:['the Runner from Sparta'],strong:['the Heavy Shield','Double Ration'],steady:['In the Line','Shield-Bearer'],quiet:['Gate-Guard','Night Watch']}},
+gk:{by:'Athenian',of:'a poet of Athens',unit:[57,'talents, the weight Athens counted its silver in'],
+ first:['Sing, Muse, of a beginning. In {month} you came down to the training ground {times}, and the first lines of the poem were written.'],
+ back:['Odysseus too was long away. After {gap} you came home to the bar, and in {month} you lifted {times}.'],
+ strong:['Sing, Muse, of {month}, when you came to the training ground {times} and lifted {up} more than in {pmonth}.','If the city had voted on {month}, it would have voted you a wreath. You trained {times}, and lifted {up} more than in {pmonth}.'],
+ steady:['Sing, Muse, of {month}, and of one who came to the training ground {times} and did not make speeches about it.','The Parthenon was raised one drum of marble at a time. {month} was built the same way, {times}.','Write down {month} as the historians do, without ornament. You trained {times}.'],
+ quiet:['Even the fleet has months in harbour. In {month} you trained {times}, and the hull stayed sound.','{month} was a short song. You trained {times}, and a short song is still sung.'],
+ rec:['On {date} you turned to the {lift}. Your best had been {old}. It became {new}, and somewhere an owl opened one eye.','The {lift} had stopped at {old}. On {date} you reasoned with it, and it agreed to {new}.','Let it be carved that on {date} the {lift} rose from {old} to {new}, by your own hands and no god’s.'],
+ more:['The {list} followed, as allies do.','On the {list}, too, you passed your old best.'],
+ norec:['No record fell, and the wise are not troubled by that. You gave {favn} sets to the {fav}, and practice is the better part of skill.','The old bests stood. Yet the {fav} had {favn} sets from you, and marble is not cut in one blow.'],
+ vol:['The treasurers report {vol} lifted. That is {like}.','Put the month on the scales and it comes to {vol}, or {like}.'],
+ all:['In every week you did what you had promised.','Not one week went by without its goal met.'],run:['That is {run} weeks in a row, longer than most arguments in the Agora.'],
+ some:['You met your goal in {wk} of its {wks} weeks.'],
+ club:['For the first time your {clift} carried {plates} on each side, like a temple with its columns in place.'],
+ trial:['On {tmiss} the {tlift} refused you at {tw}. You made your case again on {tdate}, and won it.'],
+ sport:['And since the body should be good at more than one thing, there was {sport}, {stimes}, {stime} in all.'],
+ epic:['Then, on {edate}, your {elift} won the scene “{epic}”. The poets have been told.'],
+ theme:['{tweeks} weeks in a row brought you the {theme} colours.'],
+ next:['What remains is {nw} on the {nlift}, and it is {nleft} away. The next book opens there.','Every good book ends at a door. Behind this one is {nw} on the {nlift}, {nleft} further.'],
+ end:['Here the book closes. The Muse has gone to drink some water, and will be back.','So ends the book of {month}. The training ground is open tomorrow.'],
+ n:{first:['the Founder'],back:['Home from Troy'],epic:['Victor of the Straits'],club:['the Column','Bearer of the Temple'],many:['Winner of Wreaths','the Many-Crowned'],rec:['the Wreathed','Higher than Before','Favoured by Athena'],all:['True to the Oath','the Constant','Like Marble'],trial:['the Persuader'],sport:['the All-Rounder'],strong:['the Trireme','Strength of Ten Oars'],steady:['the Patient','Builder in Marble'],quiet:['Ship in Harbour','Keeper of the Lamp']}},
+in:{by:'Incan',of:'a keeper of knots',unit:[300,'llamas'],
+ first:['A new cord is hung, and this is its first month. {month} holds {knots}, one for each time you lifted.'],
+ back:['The cord hung still for {gap}. In {month} your hands took it up again, and tied {knots}.'],
+ strong:['Run the cord of {month} through your fingers. It holds {knots}, one for each time you lifted, and it is {up} heavier than {pmonth}.','The road climbed in {month}. You walked it {times}, and carried {up} more than in {pmonth}.'],
+ steady:['Run the cord of {month} through your fingers. It holds {knots}, one for each time you lifted.','The runners carry word from post to post. Their word for {month}: you lifted {times}.','Stone by stone is how the walls were fitted. In {month} you set your stone {times}.'],
+ quiet:['The cord of {month} is short. It holds {knots}, and every knot is real.','High on the pass the steps come slowly. In {month} you took {times2}, and did not turn back.'],
+ rec:['On {date} there is a red knot. It is the {lift}, raised from {old} to {new}.','Here the cord is tied double. On {date} your {lift} passed {old} and reached {new}.','The {lift} had its terrace at {old}. On {date} you built one higher, at {new}.'],
+ more:['There are red knots for the {list} as well.','The {list} climbed with it.'],
+ norec:['There is no red knot this month. There are {favn} sets of the {fav}, and a terrace is filled by the basket.','The high marks stand as they stood. The {fav} took {favn} sets, and the ground under them is firmer.'],
+ vol:['The storehouse counts {vol}. That is {like}, and not one of them walked.','Weigh the whole month and it comes to {vol}, as much as {like}.'],
+ all:['No week is missing from the cord.','Each week reached its goal, like posts along a road.'],run:['The road now runs {run} weeks without a gap.'],
+ some:['{wk} of its {wks} weeks reached the goal.'],
+ club:['For the first time your {clift} carried {plates} on each side. The mountain noticed.'],
+ trial:['On {tmiss} the {tlift} stopped you at {tw}. On {tdate} you took the same path, and got through.'],
+ sport:['A cord of another colour hangs beside it: {sport}, {stimes}, {stime} in all.'],
+ epic:['On {edate} your {elift} won the scene “{epic}”. That knot is tied in gold.'],
+ theme:['{tweeks} weeks in a row brought you the {theme} colours.'],
+ next:['Ahead the road goes up to {nw} on the {nlift}. It is {nleft} from here.','The next terrace is {nw} on the {nlift}. {nleft} of stone is still to be carried.'],
+ end:['The cord is hung with the others. The next one has no knots in it yet.','Here the runner hands the cord on. Take it.'],
+ n:{first:['First Knot'],back:['Who Took Up the Cord'],epic:['Beside the Emperor'],club:['Mover of Great Stones','the Twelve-Cornered Stone'],many:['Terrace-Builder','Many Red Knots'],rec:['the Red Knot','Condor’s Height','Higher Terrace'],all:['the Unbroken Road','Every Post Reached','Wall without Mortar'],trial:['Second Crossing'],sport:['the Runner of the Passes'],strong:['Mountain-Carrier','the Loaded Road'],steady:['Stone-Setter','Sure Foot'],quiet:['Lamp on the Pass','Slow Climber']}},
+az:{by:'Azteca',of:'a painter of books',unit:[50,'porters, each with a full load'],
+ first:['The painter opens a new book. On its first page is {month}, and you, lifting {times}.'],
+ back:['For {gap} the page stayed white. In {month} the painter mixed the red again, for you had come back to lift {times}.'],
+ strong:['{month} is painted large. You lifted {times}, and the load was {up} greater than in {pmonth}.','The drums of {month} were loud. You lifted {times}, and laid down {up} more than in {pmonth}.'],
+ steady:['The painter draws {month} with a steady hand. You lifted {times}, and each time has its own sign.','A jaguar does not announce itself. In {month} you came {times}, and lifted, and went.','On the page of {month} there are footprints going one way. You lifted {times}.'],
+ quiet:['{month} is a small painting. You lifted {times}, and the colours are still good.','The lake was calm in {month}. You lifted {times}, and kept your place among the warriors.'],
+ rec:['On {date} the painter reached for the gold. Your {lift} went from {old} to {new}.','See the eagle on this page. It marks {date}, when your {lift} left {old} behind and took {new}.','A warrior earned a finer cloak for each great deed. On {date} yours was {new} on the {lift}. Before it stood {old}.'],
+ more:['The {list} earned their feathers too.','Beside it are painted the {list}, each past its old mark.'],
+ norec:['No gold was needed this month. The red went to the {fav}, {favn} sets of it, and red is the colour that lasts.','The old marks kept their places. You gave the {fav} {favn} sets, as blades are made, chip by chip.'],
+ vol:['The tribute is counted at {vol}. To carry that takes {like}.','Counted and painted: {vol}. It would need {like}.'],
+ all:['Every week brought its tribute in full.','In no week was the drum silent.'],run:['It has now sounded for {run} weeks in a row.'],
+ some:['{wk} of its {wks} weeks brought the tribute in full.'],
+ club:['For the first time your {clift} carried {plates} on each side, like two suns on one bar.'],
+ trial:['On {tmiss} the {tlift} held its ground at {tw}. On {tdate} you returned, and took it.'],
+ sport:['In the margin there is a second figure, and it is you again: {sport}, {stimes}, {stime} in all.'],
+ epic:['On {edate} your {elift} won the scene “{epic}”. It fills the whole page.'],
+ theme:['{tweeks} weeks in a row brought you the {theme} colours.'],
+ next:['The next page is only sketched. It shows {nw} on the {nlift}, {nleft} from where you stand.','There is a step left on the pyramid: {nw} on the {nlift}. It is {nleft} high.'],
+ end:['The paint is dry. The book folds here, and opens again next month.','The painter cleans the brush and leaves the next page white.'],
+ n:{first:['First Sign'],back:['the Drum Again'],epic:['Eagle of Tenochtitlan'],club:['Two Suns','Bearer of the Sun Stone'],many:['Cloak of Many Deeds','Gold on Every Page'],rec:['Eagle Warrior','the Gold Mark','New Cloak'],all:['the Drum that Never Stops','Full Tribute','Sun that Returns'],trial:['Jaguar’s Second Leap'],sport:['Player of the Court'],strong:['Jaguar Warrior','Bearer of the Great Load'],steady:['Silent Jaguar','Sure Footprints'],quiet:['Calm Lake','Keeper of the Colours']}},
+jp:{by:'Samurai',of:'a campaign diary',unit:[132,'bales of rice'],
+ first:['First entry. In {month} you entered the training hall {times}.'],
+ back:['The sword had been on its stand for {gap}. In {month} you took it down, and entered the training hall {times}.'],
+ strong:['Diary of {month}. You entered the training hall {times}, and lifted {up} more than in {pmonth}. The armour feels lighter.','{month} was a campaign. You trained {times}, and the supply wagons counted {up} more than in {pmonth}.'],
+ steady:['Diary of {month}. You entered the training hall {times}. You bowed, lifted, and bowed again.','In {month} you trained {times}. There is little to add, and that is the praise.','A castle is kept by those who walk its walls. In {month} you walked them {times}.'],
+ quiet:['Diary of {month}. You trained {times}. Some pages are mostly white, and the brushwork is still yours.','In {month} the castle was quiet. You trained {times}, and the blade did not rust.'],
+ rec:['On {date}, the {lift}. Your best had been {old}. You breathed out, and it was {new}.','On {date} your {lift} cut through {old} and stopped at {new}. One clean stroke.','It is noted that on {date} the {lift} rose from {old} to {new}. No one shouted. Everyone saw.'],
+ more:['The {list} advanced on the same road.','New bests were also entered for the {list}.'],
+ norec:['No best was broken. You did {favn} sets of the {fav}. The same cut, a thousand times, is the lesson.','The old bests keep their places. The {fav} received {favn} sets, and steel is folded, not hurried.'],
+ vol:['The storehouse records {vol}, equal to {like}.','In total {vol} was lifted. Stacked up, that is {like}.'],
+ all:['Each week the duty was done.','No week failed its goal.'],run:['{run} weeks in a row now stand in the ledger.'],
+ some:['In {wk} of its {wks} weeks the duty was done in full.'],
+ club:['For the first time your {clift} carried {plates} on each side. A new crest was sewn on the banner.'],
+ trial:['On {tmiss} the {tlift} turned you back at {tw}. On {tdate} you returned to the same gate, and it opened.'],
+ sport:['On other days there was {sport}, {stimes}, {stime} in all. The mind rests when the feet are busy.'],
+ epic:['On {edate} your {elift} won the scene “{epic}”. The gate is open.'],
+ theme:['{tweeks} weeks in a row brought you the {theme} colours.'],
+ next:['The next gate is {nw} on the {nlift}. It is {nleft} away.','Orders for next month: {nw} on the {nlift}. {nleft} remains.'],
+ end:['','' ],
+ verse:{quiet:['Snow bends the bamboo.','In the morning it stands up','taller than before.'],rec:['The blade was not born.','It was folded, and folded,','and then it was sharp.'],all:['One step, then one step.','The mountain does not hurry,','and neither do you.'],steady:['Iron, cold as dawn,','lifted, set down, and lifted.','The castle still stands.']},
+ n:{first:['First Bow'],back:['Sword Off the Stand'],epic:['First through the Gate'],club:['Bearer of the Great Banner','the Castle Gate'],many:['Hundred Cuts','Banner on Every Wall'],rec:['One Clean Stroke','the Drawn Blade','Ahead of the Banner'],all:['the Duty Done','Walker of the Walls','Like the Mountain'],trial:['Twice to the Gate'],sport:['Quick Feet'],strong:['Heavy Armour','the Long Campaign'],steady:['Quiet Blade','Folded Steel'],quiet:['Bamboo in Snow','the White Page']}},
+cs:{by:'Classic',of:'a gym logbook',unit:[3000,'small cars'],
+ first:['Chapter one. In {month} you trained {times}, and every story like this starts with somebody writing down a first set.'],
+ back:['After {gap} away, you walked back in. In {month} you trained {times}, and the bar was where you left it.'],
+ strong:['{month} was a big one. You trained {times} and lifted {up} more than in {pmonth}.','Somebody loaded more plates in {month}, and it was you. {Times} in the gym, {up} more lifted than in {pmonth}.'],
+ steady:['In {month} you trained {times}. Chalk, bar, plates, rest, repeat.','{month}: you turned up {times}. Turning up is most of it.','You trained {times} in {month}, and the rack is starting to know you.'],
+ quiet:['{month} was a light month. You trained {times}, and {times} counts.','Life was busy in {month}. You still trained {times}.'],
+ rec:['On {date} you put {new} up on the {lift}. Your best had been {old}.','The {lift} had been stuck at {old}. On {date} it came unstuck: {new}.','Circle {date}. The {lift} went from {old} to {new}.'],
+ more:['You set new bests on the {list} too.','The {list} moved up as well.'],
+ norec:['No records this time. You did {favn} sets of the {fav}, which is where records come from.','The records stayed put. The {fav} got the most work, {favn} sets.'],
+ vol:['All together you lifted {vol}. That is {like}.','Add up every rep and it comes to {vol}, or {like}.'],
+ all:['You hit your goal every single week.','No week missed its goal.'],run:['That is {run} weeks in a row.'],
+ some:['You hit your goal in {wk} of its {wks} weeks.'],
+ club:['For the first time your {clift} had {plates} on each side.'],
+ trial:['On {tmiss} the {tlift} beat you at {tw}. On {tdate} you got it back.'],
+ sport:['Outside the weight room there was {sport}, {stimes}, {stime} in all.'],
+ epic:['On {edate} your {elift} won the scene “{epic}”.'],
+ theme:['{tweeks} weeks in a row unlocked the {theme} theme.'],
+ next:['Next up is {nw} on the {nlift}. You are {nleft} away.','The number to chase now is {nw} on the {nlift}, {nleft} up from your best.'],
+ end:['That is {month} in the book. See you at the rack.','Turn the page. The bar is empty again.'],
+ n:{first:['Day One'],back:['Back at the Rack'],epic:['Scene-Stealer'],club:['Big Plates','One More a Side'],many:['Record Collector','On a Roll'],rec:['New Best','Plate-Adder','Personal Record'],all:['Never Missed a Week','Regular','Clockwork'],trial:['Second Attempt'],sport:['All-Rounder'],strong:['Heavy Month','Volume Dealer'],steady:['Turned Up','Chalk Hands'],quiet:['Kept the Habit','Still Here']}}};
+
+const sgW='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' '),sgN=n=>sgW[n]||f(n),sgT=n=>n===1?'once':n===2?'twice':sgN(n)+' times',sgCap=s=>s.charAt(0).toUpperCase()+s.slice(1),
+ sgAnd=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l.at(-1),sgM=(m,n)=>{const[y,o]=m.split('-').map(Number);return dk(new Date(y,o-1+n,1)).slice(0,7)},sgMon=(m,y)=>kd(m+'-01').toLocaleDateString('en-US',{month:'long',...(y&&{year:'numeric'})}),
+ sgDay=k=>kd(k).toLocaleDateString('en-US',{month:'long',day:'numeric'}),sgNo=m=>m.slice(0,4)*12+ +m.slice(5),
+ /* library names are written small inside a sentence; a name someone typed stays as typed */
+ sgEx=i=>LIB.some(e=>e.id===i)?EX(i).name.replace(/^[A-Z][a-z]+( [A-Z][a-z]+)*/,s=>s.toLowerCase()).replace(/\b(romanian|bulgarian|arnold|olympic)\b/g,sgCap):EX(i).name,
+ sgGap=d=>d<14?sgN(d)+' days':d<60?sgN(Math.round(d/7))+' weeks':sgN(Math.round(d/30.4))+' months',sgUp=p=>p>=95?(p<115?'twice as much':Math.round(p)+'%'):Math.round(p)+'%';
+/* finished months with anything in them, newest first */
+const sgMonths=()=>{const t=today().slice(0,7);return[...new Set(active().map(k=>k.slice(0,7)))].filter(m=>m<t)};
+/* everything a chapter may say about month m */
+const sgFacts=m=>{const u=U(),all=active(),inM=k=>k.slice(0,7)===m,ls=days().filter(k=>inM(k)&&work(rawOn(k)).length).sort(),q=sum(ls.flatMap(setsOn)),pm=sgM(m,-1),pl=days().filter(k=>k.slice(0,7)===pm&&work(rawOn(k)).length),pv=sum(pl.flatMap(setsOn)).v,g=plan().goal,F={m,u,W:ls.length,sets:q.n,reps:q.r,vol:Math.round(q.v),pm};
+ const act=all.filter(inM).sort(),bef=all.filter(k=>k<m+'-01')[0];F.first=!bef;F.gap=0;if(bef&&act[0])F.gap=gap(bef,act[0]);for(let i=1;i<act.length;i++)F.gap=Math.max(F.gap,gap(act[i-1],act[i]));
+ F.up=pv&&pl.length>1?(q.v/pv-1)*100:0;
+ /* weeks belong to the month their Saturday is in. The run is counted at the month's end */
+ let w=wkStart(m+'-01'),n=0,t=0,l='';for(;add(w,6).slice(0,7)<=m;w=add(w,7)){if(add(w,6).slice(0,7)<m)continue;t++;if(inWeek(w)>=g)n++;l=w}F.wk=n;F.wks=t;F.run=0;while(l&&inWeek(l)>=g&&F.run<999){F.run++;l=add(l,-7)}
+ /* a record: heavier than ever before, or more reps at the heaviest weight. A lift that began this month is measured against its first day */
+ const R=[],cnt={};for(const i in index().by){const e=EX(i),H=counted(hist(i)),mine=H.filter(d=>inM(d.k));if(!mine.length||e.name==='Deleted exercise')continue;cnt[i]=mine.reduce((a,d)=>a+d.s.length,0);const old=H.filter(d=>d.k<m+'-01'),base=old.length?best(old.flatMap(d=>d.s)):best(mine.at(-1).s);let b=null,bd='';for(const d of[...mine].reverse()){if(!old.length&&d===mine.at(-1))continue;const x=best(d.s);if(beats(x,b||base)){b=x;bd=d.k}}
+  if(!b||Math.abs(b.w-base.w)<.3&&b.r<=base.r)continue;const t=e.k==='t',hv=b.w-base.w>.3,z=s=>t?mmss(s.r)+(s.w?` with ${f(s.w)} ${u}`:''):!s.w?s.r+(s.r===1?' rep':' reps'):hv?`${f(s.w)} ${u}`:`${f(s.w)} ${u} for ${s.r}`;
+  if(hv&&!base.w)continue;/* from body weight to added weight reads badly as one number */
+  R.push({i,n:sgEx(i),o:z(base),b:z(b),d:bd,hv,s:(LIFT[i]?40:e.k==='b'?22:e.k==='w'?10:0)+(hv?12:0)+Math.min(25,hv?(b.w/base.w-1)*100:(b.r/base.r-1)*30)})}
+ F.rec=R.sort((a,b)=>b.s-a.s);const fv=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];F.fav=fv&&{n:sgEx(fv),c:cnt[fv]};
+ /* a weight that was missed and then lifted for at least as many reps, on a later day */
+ for(const i in index().by){const H=counted(hist(i)).filter(d=>inM(d.k));for(const d of H)for(const s of d.s)if(s.mi&&s.w){const y=H.findLast(x=>x.k>d.k&&x.s.some(z=>!z.mi&&z.w>=s.w&&z.r>=s.r+s.mi));if(y&&(!F.tri||s.w>F.tri.w))F.tri={n:sgEx(i),w:s.w,a:d.k,b:y.k}}}
+ const A={};for(const k of act)for(const a of actsOn(k)){const o=A[a.a]??={n:0,m:0};o.n++;o.m+=a.m}const ak=Object.keys(A).sort((a,b)=>A[b].m-A[a].m)[0];F.sp=ak&&{n:ACTV(ak).name.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()),c:A[ak].n,m:A[ak].m};F.acts=Object.values(A).reduce((a,o)=>a+o.n,0);
+ for(const l of Object.keys(LIFT)){const c=clubOf(l);c.c.forEach((x,j)=>{if(x.d?.startsWith(m)&&(!F.first||j))if(!F.club||j>F.club.j)F.club={n:LIFT[l].toLowerCase()==='bench'?'bench press':LIFT[l].toLowerCase(),j}});
+  /* how far the next big plate was when the month ended */const bE=Math.max(0,...epSets(l).filter(s=>s.d.slice(0,7)<=m).map(s=>conv(s,u).w)),nx=CLUBS[u].find(x=>x>bE);if(bE&&nx&&nx-bE<=nx*.18&&(!F.nx||nx-bE<F.nx.l))F.nx={n:l==='bench'?'bench press':l,w:nx,l:Math.round((nx-bE)*10)/10}}
+ const ep=EPICS.find(e=>eps[e.i]?.d?.startsWith(m)&&e.l!==ALL);if(ep)F.ep={k:ep.k,i:ep.i,n:ep.n,d:eps[ep.i].d,l:epLift(ep).replace(/^(\w+) /,(_,a)=>a.toLowerCase()+' of ')};
+ const at=runs().at,tw=Object.keys(WON).filter(k=>at[WON[k][0]]?.startsWith(m)).at(-1);if(tw)F.th={n:WON[tw][1],w:WON[tw][0]};
+ return F};
+/* the chapter: a name, paragraphs, and for the samurai a short verse. k is whose manner it is told in */
+const sgWrite=(F,k)=>{const v=SG[k],no=sgNo(F.m),pick=(key,salt=0)=>{const l=v[key];return l[(no+salt)%l.length]},pace=F.wks?F.wk/F.wks:0;
+ const kind=F.first?'first':F.gap>=21?'back':F.up>=12&&F.W>2?'strong':pace>=.5||F.W>=F.wks*2?'steady':'quiet',r=F.rec[0],like=F.vol/(v.unit[0]*(F.u==='kg'?.45359237:1)),ln=like>=100?Math.round(like/10)*10:Math.round(like),
+ T={month:sgMon(F.m),pmonth:sgMon(F.pm),times:sgT(F.W),Times:sgCap(sgT(F.W)),times2:F.W===1?'one session':sgN(F.W)+' sessions',knots:F.W===1?'one knot':sgN(F.W)+' knots',gap:sgGap(F.gap),up:sgUp(F.up),vol:f(F.vol)+' '+F.u,like:'about '+sgN(ln)+' '+v.unit[1],wk:sgN(F.wk),wks:sgN(F.wks),run:sgN(F.run),
+  ...(r&&{lift:r.n,old:r.o,new:r.b,date:sgDay(r.d)}),...(F.rec.length>1&&{list:sgAnd(F.rec.length>4?[...F.rec.slice(1,3).map(x=>x.n),`${sgN(F.rec.length-3)} other lifts`]:F.rec.slice(1,4).map(x=>x.n))}),...(F.fav&&{fav:F.fav.n,favn:sgN(F.fav.c)}),...(F.club&&{clift:F.club.n,plates:F.club.j?sgN(F.club.j+1)+' big plates':'a big plate'}),
+  ...(F.tri&&{tlift:F.tri.n,tw:f(F.tri.w)+' '+F.u,tmiss:sgDay(F.tri.a),tdate:sgDay(F.tri.b)}),...(F.sp&&{sport:F.sp.n,stimes:sgT(F.sp.c),stime:long(F.sp.m)}),...(F.ep&&{elift:F.ep.l,epic:F.ep.n,edate:sgDay(F.ep.d)}),...(F.th&&{theme:F.th.n,tweeks:sgN(F.th.w)}),...(F.nx&&{nlift:F.nx.n,nw:f(F.nx.w)+' '+F.u,nleft:f(F.nx.l)+' '+F.u})},
+ say=s=>s.replace(/\{(\w+)\}/g,(_,w)=>{if(T[w]==null)throw Error('saga: '+w);return String(T[w]).replace(/(\d) (?=(lb|kg|h|min|reps?|for)\b)/g,'$1\u00a0').replace(/(\d h) /,'$1\u00a0')}).replace(/(^|[.?!] )([a-z])/g,(_,a,b)=>a+b.toUpperCase());
+ const P=[],add=(...l)=>{l=l.filter(Boolean);if(l.length)P.push(say(l.join(' ')))},all=F.wks&&F.wk===F.wks;
+ if(F.W)add(pick(kind),all?pick('all')+(F.run>=F.wks+2?' '+pick('run'):''):F.wk&&kind!=='first'&&pick('some'));
+ else P.push(say(`${T.month} belonged to other things than iron.`));
+ if(F.W)add(r?pick('rec'):F.fav&&F.fav.c>2&&pick('norec'),r&&F.rec.length>1&&pick('more'),F.club&&pick('club'),F.ep&&pick('epic'));
+ add(F.tri&&pick('trial'),F.vol&&like>=1.5&&pick('vol',1),F.sp&&pick('sport'),F.th&&pick('theme'));
+ add(F.nx?pick('next'):pick('end'));
+ const nk=F.ep&&F.ep.k===k?'epic':F.first?'first':F.club?'club':F.gap>=21?'back':F.rec.length>3?'many':F.tri&&!r?'trial':all&&no%2?'all':r?'rec':all?'all':!F.W||F.acts>F.W?'sport':kind in v.n?kind:'steady',name=v.n[nk][(nk==='all'?Math.floor(no/2):no)%v.n[nk].length];
+ const V2=v.verse&&v.verse[kind==='quiet'?'quiet':no%3===0&&r?'rec':no%3===1&&all?'all':r&&!all?'rec':'steady'];
+ return{name,P,verse:V2||null,kind}};
+/* the picture on the page: the theme's own looks take turns, and a scene won that month goes first. The barbell of the month for Classic */
+const sgLook=(F,k)=>{if(k==='cs')return'';if(F.ep?.k===k)return F.ep.i;const l=LOOKS[k].filter(q=>!q[4]);return l[sgNo(F.m)%l.length][0]};
+const sgTell=()=>['cs',...Object.keys(WON).filter(k=>topw()>=WON[k][0]||EPICS.some(e=>e.k===k&&eps[e.i]))],sgK=()=>{const l=sgTell(),k=nav.sgk||TH()||'cs';return l.includes(k)?k:'cs'};
+const sgBar=m=>{const l=days().filter(k=>k.startsWith(m)).flatMap(k=>work(setsOn(k))).filter(s=>EX(s.ex).k==='b'),b=l.length?best(l):null;return barbell(b?onBar(b):[],{h:150,w:360,plain:1}).replace(/<g pointer-events[\s\S]*<\/g>/,'').replace('role="img" aria-label=""','aria-hidden="true"')};
+const sgLed=F=>[F.W&&[F.W,F.W===1?'workout':'workouts'],F.vol?[F.vol>=1e6?(F.vol/1e6).toFixed(2)+' million':f(F.vol),F.u+' lifted']:F.reps&&[F.reps,'reps'],F.rec.length?[F.rec.length,F.rec.length===1?'record':'records']:F.wk?[F.wk+' of '+F.wks,'weekly goals']:F.acts&&[F.acts,F.acts===1?'activity':'activities']].filter(Boolean);
+/* the way in, on the Streak page. The month now being lived is only announced */
+window.sgRow=()=>{const l=sgMonths(),m=l[0];return`<button class="row" data-a="saga" ${m?'':'disabled'}><span><b>Your saga</b><small>${m?`${sgMon(m)}: ${esc(sgWrite(sgFacts(m),sgK()).name)}`:`The first chapter is written when ${sgMon(today().slice(0,7))} ends`}</small></span>${m?ARR:''}</button>`};
+V.saga=()=>{const l=sgMonths(),m=l.includes(nav.sg1)?nav.sg1:l[0];if(!m)return head('Your saga')+'<p class="m">Nothing to tell yet.</p>';const k=sgK(),F=sgFacts(m),w=sgWrite(F,k),lk=sgLook(F,k),j=l.indexOf(m),tl=sgTell(),t=today().slice(0,7),now=days().filter(d=>d.startsWith(t)).length,ep=F.ep?.i===lk&&lk,nl=nav.sgl||8;
+ const p0=w.P[0],first=p0.slice(0,p0.search(/[\s]/)),rest=p0.slice(first.length);
+ const fresh=sgSeen!==m+k;sgSeen=m+k;return head('Your saga')+`<div class="yh sgy">${ib('sgm','arrowL','Older chapter',`data-k="${l[j+1]||''}" ${l[j+1]?'':'disabled'}`)}<h2>${sgMon(m,1)}</h2>${ib('sgm','arrowR','Newer chapter',`data-k="${l[j-1]||''}" ${j?'':'disabled'}`)}</div>
+ <article class="sg sg-${k} ${k} ${lk} lt ${fresh?'new':''}" aria-label="${sgMon(m,1)}"><div class="sgi ${ep?'ep1':''}">${lk||k!=='cs'?'':sgBar(m)}</div><h3><small>In ${sgMon(m)} you were called</small>${esc(w.name)}</h3>
+ <p><span class="cap" aria-hidden="true">${first[0]}</span><span class="vh">${first[0]}</span>${esc(first.slice(1)+rest)}</p>${w.P.slice(1).map(p=>`<p>${esc(p)}</p>`).join('')}${w.verse?`<p class="vs">${w.verse.join('<br>')}</p>`:''}
+ <dl>${sgLed(F).map(([a,b])=>`<div><dd>${a}</dd><dt>${b}</dt></div>`).join('')}</dl></article>
+ <button class="btn" data-a="sgpic">Share this chapter</button>
+ ${tl.length>1?`<h2>Told by</h2><div class="sgt" role="group" aria-label="Told by">${tl.map(x=>`<button data-a="sgk" data-k="${x}" aria-pressed="${x===k}">${x==='cs'?'<i class="emb cl"></i>':emb(x)}<span>${SG[x].by}</span></button>`).join('')}</div>`:''}
+ <h2>Chapters</h2><div class="list"><div class="row"><span><b>${sgMon(t)}</b><small>Still being written${now?`, ${now} workout${now>1?'s':''} so far`:''}. Ready on ${sgDay(sgM(t,1)+'-01')}</small></span></div>${l.slice(0,nl).map(x=>`<button class="row" data-a="sgm" data-k="${x}" ${x===m?'aria-current="true"':''}><span><b>${sgMon(x,1)}</b><small>${esc(sgWrite(sgFacts(x),k).name)}</small></span>${x===m?'<small>Open</small>':ARR}</button>`).join('')}${l.length>nl?`<button class="row" data-a="sgall"><span><b>Show older chapters</b><small>${l.length-nl} more</small></span></button>`:''}</div>`};
+let sgSeen='';const sgGo=()=>{draw();$('main').scrollTop=0};
+A.saga=()=>{nav.sg1=null;nav.sgk=null;go({v:'saga'})};A.sgm=d=>{if(d.k){nav.sg1=d.k;sgGo()}};A.sgk=d=>{const y=$('main').scrollTop;nav.sgk=d.k;draw();$('main').scrollTop=y};A.sgall=()=>{const y=$('main').scrollTop;nav.sgl=1e3;draw();$('main').scrollTop=y};
+/* ---- the chapter as a picture, 1080 wide and as tall as the words need, at least 1350 ---- */
+const sgPicture=async(m,k)=>{const F=sgFacts(m),w=sgWrite(F,k),lk=sgLook(F,k),el=document.createElement('div');el.className=`sg sg-${k} ${k} ${lk} lt`;el.hidden=true;document.body.append(el);const cs=getComputedStyle(el),VR=Object.fromEntries([...new Set(['--si','--sr','--sb','--hd','--num','--art',...(document.querySelector('svg defs').outerHTML+(k==='cs'?sgBar(m):'')).match(/--[\w-]+/g)||[]])].map(n=>[n,cs.getPropertyValue(n).trim()])),v=n=>VR[n]||'',hd=v('--hd'),num=v('--num')||getComputedStyle(document.documentElement).getPropertyValue('--num').trim(),ink=v('--si'),red=v('--sr'),au=v('--art').match(/url\(["']?(.*?)["']?\)/)?.[1];el.remove();
+ await Promise.all([`400 90px ${hd}`,`600 40px ${num}`,'500 30px Barlow','400 30px Barlow'].map(f=>document.fonts.load(f).catch(()=>{})));
+ const lkc=LOOKS[k]?.find(q=>q[0]===lk)?.[2],wt=k==='cs'?700:400,W=1080,cv=document.createElement('canvas'),c=cv.getContext('2d'),X=118,TW=W-2*X;let fs=39,lh=56,bf,cap;
+ /* lines first, to know the height. The first paragraph leaves room for its big letter */
+ const lines=(t,ind=0)=>{c.font=bf;const o=[];let l='';for(const q of t.split(' ')){const mx=TW-(o.length<2?ind:0);if(l&&c.measureText(l+' '+q).width>mx){o.push(l);l=q}else l=l?l+' '+q:q}if(l)o.push(l);return o};
+ const AH=k==='cs'?330:470,top=116;let Ps,bodyH;for(;;fs--){lh=Math.round(fs*1.42);cap=lh*2+18;bf=`500 ${fs}px Barlow`;Ps=w.P.map((p,i)=>i?lines(p):lines(p.slice(1),cap+10));bodyH=Ps.reduce((a,l,i)=>a+Math.max(l.length,i?0:2)*lh+20,0)+(w.verse?3*lh+40:0);if(fs<=33||top+AH+490+bodyH<=1920)break}
+ const H=Math.max(1350,top+AH+190+bodyH+190+110),ex=Math.min(70,(H-(top+AH+190+bodyH+190+110))/3);cv.width=W;cv.height=H;
+ const pg=await img(`art/saga-${k}.webp`),z=W/780,cp=110*z,mh=(H-2*cp),n=Math.max(1,Math.round(mh/(700*z)));c.fillStyle=k==='cs'?'#0f1512':lkc;c.fillRect(0,0,W,H);for(let i=0;i<n;i++)c.drawImage(pg,0,110,780,700,0,cp+i*mh/n,W,mh/n+1);c.drawImage(pg,0,0,780,110,0,0,W,cp);c.drawImage(pg,0,810,780,110,0,H-cp,W,cp);
+ let y=top+ex;try{if(au){const a=await img(au),sw=a.width*.73,sh=a.height,dw=Math.min(W-150,AH*sw/sh),dh=dw*sh/sw,t=document.createElement('canvas'),x=t.getContext('2d');t.width=dw;t.height=dh;x.drawImage(a,a.width-sw,0,sw,sh,0,0,dw,dh);x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,0,dw,0);[[0,0],[.06,1],[.95,1],[1,0]].forEach(([p,o])=>g.addColorStop(p,`rgba(0,0,0,${o})`));x.fillStyle=g;x.fillRect(0,0,dw,dh);c.globalCompositeOperation='multiply';c.drawImage(t,(W-dw)/2,y+AH-dh);c.globalCompositeOperation='source-over'}
+  else{const df=document.querySelector('svg defs').outerHTML,sv=sgBar(m).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="820" height="342" ').replace('>','>'+df).replace(/var\((--[\w-]+)\)/g,(_,n)=>v(n));c.drawImage(await img('data:image/svg+xml,'+encodeURIComponent(sv)),130,y,820,342)}}catch{}
+ y+=AH+56;c.textAlign='center';c.fillStyle=ink;c.globalAlpha=.78;c.font='500 34px Barlow';c.fillText(`In ${sgMon(m)} ${m.slice(0,4)} you were called`,W/2,y);c.globalAlpha=1;let s=92;c.font=`${wt} ${s}px ${hd}`;while(s>44&&c.measureText(w.name).width>TW+20)c.font=`${wt} ${s-=4}px ${hd}`;c.fillStyle=red;c.fillText(w.name,W/2,y+90);y+=90+44+ex;
+ c.textAlign='left';Ps.forEach((l,i)=>{if(!i){c.fillStyle=red;c.beginPath();c.roundRect(X,y+4,cap-8,cap-26,10);c.fill();c.fillStyle=v('--sb');c.textAlign='center';c.font=`${wt} ${cap*.62}px ${hd}`;const g=c.measureText(w.P[0][0]);c.fillText(w.P[0][0],X+(cap-8)/2,y+4+(cap-26)/2+(g.actualBoundingBoxAscent-g.actualBoundingBoxDescent)/2);c.textAlign='left'}c.font=bf;c.fillStyle=ink;l.forEach((t,j)=>c.fillText(t,X+(!i&&j<2?cap+(w.P[0][1]===' '?22:10):0),y+fs+1+j*lh));y+=Math.max(l.length,i?0:2)*lh+20});
+ if(w.verse){c.textAlign='center';c.fillStyle=red;c.font=`400 40px ${hd}`;w.verse.forEach((t,j)=>c.fillText(t,W/2,y+46+j*lh));y+=3*lh+40}
+ const L=sgLed(F),cw=TW/L.length,ly=H-110-116-ex*.4;c.fillStyle=ink;c.globalAlpha=.35;c.fillRect(X,ly-46,TW,2);c.globalAlpha=1;L.forEach(([a,b],i)=>{c.textAlign='center';c.fillStyle=ink;c.font=`600 60px ${num}`;c.fillText(a,X+cw*(i+.5),ly+22);c.globalAlpha=.8;c.font='500 30px Barlow';c.fillText(b,X+cw*(i+.5),ly+64);c.globalAlpha=1});
+ return new Promise((y,n)=>cv.toBlob(b=>b?y(b):n(),'image/png'))};
+S.sgp=()=>`<header><h2>Chapter picture</h2>${ib('close','x','Close')}</header><div class="pic sgc" id="pic"><p class="m">Making your picture…</p></div><button class="btn" data-a="picgo" id="picgo" disabled>${CS()?'Share or save':'Save picture'}</button><p class="m" style="font-size:14px">Your notes and body weight are never on it.</p>`;
+A.sgpic=()=>{const m=sgMonths().includes(nav.sg1)?nav.sg1:sgMonths()[0],o={v:'sgp'};open(o);$('dlg').scrollTop=0;sgPicture(m,sgK()).then(b=>{if(sh!==o)return;o.f=new File([b],`saga-${m}.png`,{type:'image/png'});o.u=URL.createObjectURL(b);$('pic').innerHTML=`<img src="${o.u}" alt="Your saga of ${sgMon(m,1)} as a picture">`;$('picgo').disabled=false}).catch(e=>{console.error(e);if(sh===o)$('pic').innerHTML='<p class="m">The picture could not be made. Close this and try again.</p>'})};
+/* fetches the newest chapter's page and picture once the app is open, so it also opens without a signal. sw.js keeps what passes through */
+setTimeout(()=>{const m=sgMonths()[0];if(!m||navigator.onLine===false)return;const k=sgK(),l=sgLook(sgFacts(m),k);for(const u of[`art/saga-${k}.webp`,...(k==='cs'?[]:[`art/eng-${l||k}-head-light.webp`])])fetch(u).catch(()=>{})},3000);
+/*END SAGA js*/
 $('gear').innerHTML=ic('gear');draw();topw();epShow(epCheck());setTimeout(epPre,2500);
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&top===self)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
